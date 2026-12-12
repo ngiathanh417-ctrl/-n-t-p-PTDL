@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ôn tập Phân tích dữ liệu FIN749 — Bản Hiển Thị Đầy Đủ</title>
+<meta name="claude:search" content="Ứng dụng web ôn tập trắc nghiệm môn Phân tích dữ liệu FIN749 với 250 câu hỏi chia thành 5 chương, kèm phần thực hành Jamovi. Có chế độ xem toàn bộ danh sách hoặc từng câu, thi thử bấm giờ, tra cứu không dấu, đánh dấu sao và sao lưu tiến độ. Giao diện sáng/tối, tối ưu cho điện thoại; giống một bộ đề ôn thi trắc nghiệm.">
+<meta name="description" content="Ứng dụng ôn tập trắc nghiệm môn Phân tích dữ liệu FIN749 gồm 250 câu, 5 chương, có thực hành Jamovi: hiển thị đầy đủ danh sách hoặc từng câu, bản đồ 250 số, thi thử bấm giờ, tra cứu không dấu và sổ tay Jamovi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f7;--card:#ffffff;--card-alt:#f7f9fc;--ink:#131d35;--mute:#586480;
+  --line:#d4dce8;--acc:#2b46c7;--acc-soft:rgba(43,70,199,.10);--on:#ffffff;
+  --ok:#0a785a;--ok-soft:rgba(10,120,90,.12);
+  --no:#c42b4b;--no-soft:rgba(196,43,75,.11);
+  --warn:#c47600;--warn-soft:rgba(196,118,0,.13);
+  --shadow:0 2px 12px rgba(19,29,53,.06);
+  --fs:15.5px;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#0e1525;--card:#172035;--card-alt:#1e2942;--ink:#eaf0fa;--mute:#96a3c0;
+    --line:#2c3854;--acc:#8ea2ff;--acc-soft:rgba(142,162,255,.15);--on:#0e1525;
+    --ok:#47d1a7;--ok-soft:rgba(71,209,167,.15);
+    --no:#ff7b95;--no-soft:rgba(255,123,149,.15);
+    --warn:#fbbf24;--warn-soft:rgba(251,191,36,.16);
+    --shadow:0 4px 18px rgba(0,0,0,.32);
+    color-scheme:dark;
+  }
+}
+:root[data-theme=dark]{
+  --bg:#0e1525;--card:#172035;--card-alt:#1e2942;--ink:#eaf0fa;--mute:#96a3c0;
+  --line:#2c3854;--acc:#8ea2ff;--acc-soft:rgba(142,162,255,.15);--on:#0e1525;
+  --ok:#47d1a7;--ok-soft:rgba(71,209,167,.15);
+  --no:#ff7b95;--no-soft:rgba(255,123,149,.15);
+  --warn:#fbbf24;--warn-soft:rgba(251,191,36,.16);
+  --shadow:0 4px 18px rgba(0,0,0,.32);
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:var(--fs)/1.62 'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
+  -webkit-tap-highlight-color:transparent;overflow-x:hidden;
+  -webkit-user-select:none;user-select:none;
+}
+input,textarea,select{
+  -webkit-user-select:text;user-select:text;
+}
+main{max-width:860px;margin:auto;padding:20px 14px 88px}
+
+/* Header & Top Toolbar */
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+h1{font-size:clamp(1.4rem,4.8vw,2.05rem);line-height:1.2;margin:0 0 4px;letter-spacing:-.02em}
+p{margin:0}.mute{color:var(--mute);font-size:.87rem}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.icon-btn{
+  padding:7px 10px;font-size:.82rem;display:inline-flex;align-items:center;gap:4px;
+  border-radius:9px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:500;
+}
+.icon-btn:hover,.icon-btn.active{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+
+/* Progress Map (Compact + Expanded Full 1..250) */
+.map-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0 14px;box-shadow:var(--shadow)}
+.map-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#map.compact{display:grid;grid-template-columns:repeat(auto-fill,minmax(11px,1fr));gap:3px;margin:0 0 10px}
+#map.compact i{aspect-ratio:1;background:var(--line);border-radius:2.5px;cursor:pointer;position:relative;transition:transform .1s;font-style:normal;font-size:0}
+#map.compact i:hover{transform:scale(1.38);z-index:2}
+#map.compact i.g{background:var(--ok)}
+#map.compact i.r{background:var(--no)}
+#map.compact i.star::after{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--warn)}
+#map.compact i.cur{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+
+#map.numbered{display:flex;flex-direction:column;gap:10px;margin:0 0 10px;max-height:340px;overflow-y:auto;padding-right:4px}
+.map-ch-group{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card-alt)}
+.map-ch-title{font-size:.8rem;font-weight:700;color:var(--mute);margin-bottom:6px;display:flex;justify-content:space-between}
+.map-num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px}
+.map-num-grid i{
+  font-style:normal;font-size:.76rem;font-weight:600;text-align:center;padding:5px 0;
+  border-radius:6px;background:var(--card);border:1px solid var(--line);cursor:pointer;position:relative;
+}
+.map-num-grid i:hover{border-color:var(--acc)}
+.map-num-grid i.g{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.map-num-grid i.r{background:var(--no-soft);border-color:var(--no);color:var(--no)}
+.map-num-grid i.star::after{content:'★';position:absolute;top:-3px;right:1px;font-size:.62rem;color:var(--warn)}
+.map-num-grid i.cur{outline:2px solid var(--acc);outline-offset:1px}
+
+.legend{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.81rem;color:var(--mute)}
+.leg-items{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.leg-dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:middle}
+
+/* Collapsible Panels (Stats / Cheatsheet / Backup) */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.panel h3{margin:0;font-size:1.02rem}
+.ch-stat-row{margin-bottom:12px}
+.ch-stat-head{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;margin-bottom:5px;gap:8px;flex-wrap:wrap}
+.bar-bg{height:8px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.bar-ok{background:var(--ok);height:100%}
+.bar-no{background:var(--no);height:100%}
+textarea.code-box{width:100%;min-height:68px;font-family:monospace;font-size:.8rem;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card-alt);color:var(--ink);margin:8px 0}
+
+.cheat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}
+.cheat-card{background:var(--card-alt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.84rem}
+.cheat-card h4{margin:0 0 6px;font-size:.88rem;color:var(--acc)}
+.cheat-card ul{margin:0;padding-left:16px}
+.cheat-card li{margin-bottom:3px}
+
+/* Nav & Controls */
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 13px}
+button{cursor:pointer;font-weight:500;transition:background .12s,border-color .12s}
+button:hover:not(:disabled){border-color:var(--acc)}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.on,.pri{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.pri:hover:not(:disabled){opacity:.92}
+.badge{display:inline-block;padding:1px 6px;border-radius:99px;font-size:.75rem;margin-left:4px;background:var(--acc-soft);color:var(--acc);font-weight:700}
+.on .badge{background:rgba(255,255,255,.22);color:var(--on)}
+
+.controls-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.controls-bar select{flex:1;min-width:220px;margin:0}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.chip{font-size:.82rem;padding:6px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.chip.active{background:var(--acc-soft);border-color:var(--acc);color:var(--acc);font-weight:600}
+
+/* Question Card */
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow)}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.q-tag{display:inline-flex;align-items:center;gap:6px;font-size:.83rem;color:var(--mute)}
+.status-pill{padding:2px 8px;border-radius:99px;font-size:.74rem;font-weight:600}
+.status-pill.ok{background:var(--ok-soft);color:var(--ok)}
+.status-pill.no{background:var(--no-soft);color:var(--no)}
+.q h2{font-size:1.05rem;font-weight:600;margin:8px 0 14px;white-space:pre-line;line-height:1.56}
+.q-actions{display:flex;gap:6px}
+.mini-btn{padding:4px 9px;font-size:.79rem;border-radius:7px}
+.mini-btn.starred,.mini-btn.flagged{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+.o{
+  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
+  margin:7px 0;padding:11px 14px;background:var(--card-alt);border:1.5px solid var(--line);
+  border-radius:11px;line-height:1.5;min-height:44px;
+}
+.o:hover:not(:disabled){border-color:var(--acc);background:var(--acc-soft)}
+.o:disabled{opacity:1}
+.o-key{font-weight:700;min-width:22px;color:var(--mute)}
+.o.sel{border-color:var(--acc);background:var(--acc-soft)}
+.o.sel .o-key{color:var(--acc)}
+.o.g{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:600}
+.o.g .o-key{color:var(--ok)}
+.o.r{border-color:var(--no);background:var(--no-soft);color:var(--no)}
+.o.r .o-key{color:var(--no)}
+
+/* Compact Summary Card */
+.q-compact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:8px;box-shadow:var(--shadow)}
+.q-compact-title{font-weight:600;margin:4px 0 6px;font-size:.95rem;white-space:pre-line}
+.q-compact-ans{font-size:.88rem;color:var(--ok);background:var(--ok-soft);padding:6px 10px;border-radius:8px;font-weight:600}
+
+.note-box{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--warn-soft);border-left:3px solid var(--warn);font-size:.86rem}
+.t{overflow-x:auto;margin-bottom:12px;border-radius:8px;border:1px solid var(--line)}
+table{border-collapse:collapse;font-size:.84rem;width:100%}
+td{border:1px solid var(--line);padding:6px 10px;white-space:pre-line}
+tr:first-child td{background:var(--card-alt);font-weight:600}
+
+.row{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+
+/* Exam Bar & Navigator */
+.exam-bar{
+  position:sticky;top:8px;z-index:15;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:10px 14px;margin-bottom:12px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  box-shadow:var(--shadow);
+}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:.96rem;padding:4px 10px;border-radius:8px;background:var(--acc-soft);color:var(--acc)}
+.timer.warn{background:var(--warn-soft);color:var(--warn)}
+.timer.danger{background:var(--no-soft);color:var(--no)}
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:5px;margin-top:10px}
+.exam-cell{padding:6px 0;text-align:center;font-size:.8rem;border-radius:7px;border:1px solid var(--line);background:var(--card-alt);position:relative}
+.exam-cell.ans{background:var(--acc-soft);border-color:var(--acc);color:var(--acc);font-weight:700}
+.exam-cell.cur{outline:2px solid var(--ink)}
+.exam-cell.flg::after{content:'';position:absolute;top:2px;right:2px;width:6px;height:6px;border-radius:50%;background:var(--warn)}
+
+mark{background:var(--warn-soft);color:inherit;padding:0 2px;border-radius:3px;font-weight:700;border-bottom:1.5px solid var(--warn)}
+
+/* Floating Toast & Back-to-Top */
+#toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;
+  font-size:.86rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:92vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#to-top{
+  position:fixed;right:16px;bottom:20px;z-index:40;padding:10px 13px;border-radius:99px;
+  background:var(--acc);color:var(--on);border:none;box-shadow:0 4px 14px rgba(0,0,0,.22);
+  font-size:.84rem;display:none;
+}
+#to-top.show{display:inline-flex;align-items:center;gap:4px}
+
+.kbd-hint{margin-top:20px;text-align:center;font-size:.8rem;color:var(--mute)}
+kbd{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.75rem;font-family:inherit}
+
+@media(max-width:520px){
+  .q{padding:15px 14px}
+  .o{padding:10px 11px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <div>
+      <h1>Ôn tập Phân tích dữ liệu</h1>
+      <p class="mute">FIN749 · 3 tín chỉ · Trọn bộ 250 câu trắc nghiệm & thực hành Jamovi</p>
+    </div>
+    <div class="tools">
+      <button class="icon-btn" id="btn-cheat" title="Sổ tay tóm tắt lệnh Jamovi & ngưỡng kiểm định">📘 Sổ tay Jamovi</button>
+      <button class="icon-btn" id="btn-stats" title="Xem thống kê chi tiết theo chương">📊 Thống kê</button>
+      <button class="icon-btn" id="btn-backup" title="Sao lưu / Khôi phục tiến độ">💾 Sao lưu</button>
+      <button class="icon-btn" id="btn-font" title="Thay đổi cỡ chữ">A±</button>
+      <button class="icon-btn" id="btn-theme" title="Đổi giao diện Sáng / Tối">🌓</button>
+    </div>
+  </div>
+
+  <div id="extra-panel"></div>
+
+  <div class="map-wrap">
+    <div class="map-header">
+      <span id="stat"></span>
+      <button class="mini-btn" id="toggle-map">🔢 Hiện đầy đủ số câu (1–250)</button>
+    </div>
+    <div id="map" class="compact" role="grid" aria-label="Bản đồ 250 câu hỏi"></div>
+    <div class="legend">
+      <div class="leg-items">
+        <span><i class="leg-dot" style="background:var(--line)"></i>Chưa làm</span>
+        <span><i class="leg-dot" style="background:var(--ok)"></i>Đúng</span>
+        <span><i class="leg-dot" style="background:var(--no)"></i>Sai</span>
+        <span><i class="leg-dot" style="background:var(--warn);border-radius:50%"></i>Gắn sao</span>
+      </div>
+      <span class="mute">Chạm vào ô bất kỳ để mở câu hỏi</span>
+    </div>
+  </div>
+
+  <nav id="nav"></nav>
+  <div class="controls-bar" id="scope-bar">
+    <select id="ch" aria-label="Chọn phạm vi chương"></select>
+  </div>
+  <div id="view"></div>
+  <p class="kbd-hint">Phím tắt: <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> hoặc <kbd>1</kbd>-<kbd>4</kbd> chọn đáp án · <kbd>←</kbd><kbd>→</kbd> chuyển câu · <kbd>S</kbd> gắn sao · <kbd>F</kbd> đánh dấu thi · Vuốt trái/phải trên điện thoại</p>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="to-top" title="Cuộn lên đầu trang">↑ Đầu trang</button>
+
+<script>
+// ===== Ô NHẬP TÊN + THEO DÕI NGƯỜI THAM GIA =====
+// Để bật theo dõi: dán link Apps Script (kết thúc bằng /exec) vào dòng dưới. Để trống thì chỉ hiện ô nhập tên.
+const TRACK_ENDPOINT='DAN_LINK_APPS_SCRIPT_VAO_DAY';
+(function(){
+'use strict';
+const TRACKING=/^https:\/\//.test(TRACK_ENDPOINT);
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let name=ls.get('fin749_uname')||'',id='';
+if(TRACKING){id=ls.get('fin749_uid')||((crypto.randomUUID&&crypto.randomUUID())||(Date.now()+Math.random().toString(36).slice(2))).slice(0,36);ls.set('fin749_uid',id)}
+const send=(type,d)=>{if(!TRACKING||!name)return;try{fetch(TRACK_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({type,id,name},d||{}))}).catch(()=>{})}catch(e){}};
+const stat=()=>{try{const v=Object.values(JSON.parse(localStorage.getItem('fin749'))||{});return{answered:v.length,correct:v.filter(x=>x===1).length}}catch(e){return{answered:0,correct:0}}};
+if(TRACKING){
+  let tm=null;const sp=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(k){sp.apply(this,arguments);if(k==='fin749'&&name){clearTimeout(tm);tm=setTimeout(()=>send('progress',stat()),15000)}};
+  let lastSig='',lastAt=0;
+  window.__track=(type,d)=>{if(type!=='exam')return;const sig=JSON.stringify(d),now=Date.now();if(sig===lastSig&&now-lastAt<120000)return;lastSig=sig;lastAt=now;send('exam',Object.assign({},d,stat()))};
+}
+let started=false;
+const begin=()=>{if(started)return;started=true;send('visit',stat());if(TRACKING)setInterval(()=>{if(!document.hidden)send('ping',stat())},60000)};
+const css=document.createElement('style');
+css.textContent=`.trk-ov{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 20% 10%,rgba(43,70,199,.4),transparent 55%),rgba(10,15,30,.9)}
+.trk-card{background:var(--card,#fff);color:var(--ink,#131d35);border:1px solid var(--line,#d4dce8);border-radius:20px;max-width:430px;width:100%;padding:26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.4);font:15px/1.5 'Be Vietnam Pro',system-ui,sans-serif;text-align:center}
+.trk-ic{font-size:2.2rem;line-height:1}.trk-card h2{margin:10px 0 2px;font-size:1.25rem}
+.trk-sub{color:var(--mute,#586480);font-size:.85rem;margin:0 0 16px}
+.trk-card label{display:block;text-align:left;font-weight:600;font-size:.85rem;margin-bottom:6px}
+.trk-card input{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line,#d4dce8);background:var(--card-alt,transparent);color:inherit;font:inherit}
+.trk-card input:focus{outline:none;border-color:var(--acc,#2b46c7);box-shadow:0 0 0 3px var(--acc-soft,rgba(43,70,199,.15))}
+.trk-err{color:var(--no,#c42b4b);font-size:.82rem;text-align:left;min-height:1.3em;margin:4px 0 8px}
+.trk-btn{width:100%;padding:12px;border:0;border-radius:12px;background:var(--acc,#2b46c7);color:var(--on,#fff);font:inherit;font-weight:700;cursor:pointer}
+.trk-note{color:var(--mute,#586480);font-size:.78rem;margin:12px 0 0;text-align:left}
+.trk-chip{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;max-width:62vw;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#d4dce8);background:var(--card,#fff);color:var(--ink,#131d35);font:600 .78rem 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`;
+document.head.appendChild(css);
+const chip=document.createElement('button');chip.className='trk-chip';chip.title='Đổi tên';
+const setChip=()=>{chip.textContent='👤 '+name+' · Đổi tên';if(!chip.isConnected)document.body.appendChild(chip)};
+const open=()=>{
+  const w=document.createElement('div');w.className='trk-ov';
+  w.innerHTML='<div class="trk-card" role="dialog" aria-modal="true" aria-labelledby="trk-h"><div class="trk-ic">📊</div><h2 id="trk-h">Ôn tập Phân tích dữ liệu FIN749</h2><p class="trk-sub">250 câu · 5 chương · thực hành Jamovi</p><label for="trk-name">Họ và tên của bạn</label><input id="trk-name" maxlength="40" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A"><div class="trk-err" id="trk-err" role="alert"></div><button class="trk-btn" id="trk-go">Bắt đầu ôn tập</button><p class="trk-note"></p></div>';
+  w.querySelector('.trk-note').textContent=TRACKING?'Trang ghi lại tên bạn nhập và tiến độ làm bài (số câu đã làm, số câu đúng, điểm thi thử, thời gian truy cập) để người quản lý theo dõi. Không thu thập thông tin nào khác.':'Tên chỉ được lưu trên thiết bị của bạn để chào mừng, không gửi đi đâu.';
+  document.body.appendChild(w);
+  const inp=w.querySelector('#trk-name'),err=w.querySelector('#trk-err');inp.value=name;
+  const go=()=>{
+    const v=inp.value.replace(/\s+/g,' ').trim().slice(0,40);
+    if(v.length<2){err.textContent='Vui lòng nhập tên của bạn (ít nhất 2 ký tự).';inp.focus();return}
+    const first=!name,changed=v!==name;name=v;ls.set('fin749_uname',v);w.remove();setChip();
+    if(first)begin();else if(changed)send('ping',stat());
+  };
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')go();else if(e.key==='Escape'&&name)w.remove()});
+  w.querySelector('#trk-go').onclick=go;
+  w.addEventListener('mousedown',e=>{if(e.target===w&&name)w.remove()});
+  setTimeout(()=>{inp.focus();inp.select()},50);
+};
+chip.onclick=open;
+if(name){setChip();begin()}else open();
+})();
+</script>
+<script>
+(function(){
+'use strict';
+
+// =========================================================================
+// LỚP BẢO VỆ CHỐNG SAO CHÉP, MỞ DEVTOOLS & CAN THIỆP MÃ NGUỒN PHÍA CLIENT
+// =========================================================================
+document.addEventListener('contextmenu', e => {
+  if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+});
+document.addEventListener('copy', e => {
+  if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+});
+document.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (
+    e.key === 'F12' ||
+    ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 'k'].includes(k)) ||
+    ((e.ctrlKey || e.metaKey) && ['u', 's'].includes(k))
+  ) {
+    e.preventDefault();
+    e.stopPropagation();
+    return false;
+  }
+}, true);
+
+const D={"q":[{"n":1,"c":1,"q":"Loại hình phân tích dữ liệu nào nhằm mục đích tóm tắt, tổ chức và trình bày các đặc trưng cơ bản của tập dữ liệu thu thập được thông qua các bảng tần số, biểu đồ và các tham số đặc trưng (như trung bình, trung vị, độ lệch chuẩn) mà không thực hiện suy rộng ra tổng thể?","o":["Phân tích mô tả (Descriptive Analysis)","Phân tích khám phá (Exploratory Analysis)","Phân tích dự đoán (Predictive Analysis)","Phân tích đề xuất (Prescriptive Analysis)"],"a":0},{"n":2,"c":1,"q":"Thang đo nào sau đây chỉ dùng để phân loại, định danh đối tượng bằng các con số hoặc ký tự mà không thể thực hiện bất kỳ phép toán cộng, trừ, nhân, chia nào?","o":["Thang đo định danh (Nominal scale)","Thang đo thứ bậc (Ordinal scale)","Thang đo khoảng (Interval scale)","Thang đo tỷ lệ (Ratio scale)"],"a":0},{"n":3,"c":1,"q":"Trong phần mềm Jamovi, nút dấu cộng (+ Modules) nằm ở góc trên bên phải thanh công cụ được dùng để làm gì?","o":["Thêm mới một biến định lượng vào bảng dữ liệu.","Cài đặt hoặc quản lý các thư viện phân tích mở rộng từ thư viện Jamovi.","Xuất kết quả phân tích sang định dạng Microsoft Word.","Tạo thêm một cửa sổ bảng tính thứ ba."],"a":1},{"n":4,"c":1,"q":"Phân tích dữ liệu (Data Analytics) được định nghĩa là quá trình nào sau đây?","o":["Quá trình thu thập, làm sạch, biến đổi và mô hình hóa dữ liệu thô nhằm trích xuất thông tin, xu hướng có giá trị.","Quá trình cài đặt phần cứng máy tính và bảo mật mạng cơ sở dữ liệu.","Quá trình in ấn báo cáo khảo sát và phát phiếu điều tra trực tiếp.","Quá trình lập trình phần mềm hệ điều hành máy tính."],"a":0},{"n":5,"c":1,"q":"Nội dung phân tích dữ liệu nào có mục tiêu tóm tắt và trình bày các đặc điểm cơ bản của dữ liệu thông qua các chỉ số tần suất, phần trăm, trung bình, độ lệch chuẩn?","o":["Phân tích dự đoán (Predictive Analysis)","Phân tích mô tả (Descriptive Analysis)","Phân tích suy luận (Inferential Analysis)","Phân tích khám phá (Exploratory Analysis)"],"a":1},{"n":6,"c":1,"q":"Trong quy trình nghiên cứu khoa học gồm 5 bước, bước phân tích dữ liệu nằm ở vị trí thứ mấy?","o":["Bước 2","Bước 3","Bước 4","Bước 5"],"a":2},{"n":7,"c":1,"q":"Thang đo nào sau đây được sử dụng cho các tiêu thức thuộc tính mà các biểu hiện của dữ liệu KHÔNG có sự hơn kém, không có sự khác biệt về thứ bậc?","o":["Thang đo thứ bậc (Ordinal scale)","Thang đo định danh (Nominal scale)","Thang đo khoảng (Interval scale)","Thang đo tỷ lệ (Ratio scale)"],"a":1},{"n":8,"c":1,"q":"Đặc điểm cốt lõi phân biệt giữa thang đo khoảng (Interval scale) và thang đo tỷ lệ (Ratio scale) là gì?","o":["Thang đo khoảng có khoảng cách không đều nhau.","Thang đo tỷ lệ không thể thực hiện phép nhân chia.","Thang đo khoảng chỉ áp dụng cho biến định tính.","Thang đo tỷ lệ có điểm gốc số 0 tuyệt đối (trị số 0 thực sự biểu thị không có gì), còn thang đo khoảng có điểm 0 quy ước."],"a":3},{"n":9,"c":1,"q":"Phần mềm thống kê Jamovi được xây dựng dựa trên nền tảng ngôn ngữ lập trình thống kê nào?","o":["Python","Java","Ngôn ngữ R","C++"],"a":2},{"n":10,"c":1,"q":"Trên thanh công cụ của Jamovi, tab (thẻ) nào chứa các lệnh chuyên thực hiện các phép phân tích thống kê như Exploration, T-Tests, ANOVA, Regression, Frequencies, Factor?","o":["Thanh Variables","Thanh Data","Thanh Analyses","Thanh Edit"],"a":2},{"n":11,"c":1,"q":"Công cụ Setup trên thanh Variables và thanh Data của Jamovi có chức năng chính là gì?","o":["Vẽ biểu đồ phân phối.","Mở phần thiết lập thuộc tính của biến: đặt tên biến, mô tả, kiểu dữ liệu, loại thang đo, nhãn giá trị.","Xuất file dữ liệu ra định dạng PDF.","Xóa toàn bộ các dòng dữ liệu bị thiếu."],"a":1},{"n":12,"c":1,"q":"Tab (thẻ) nào trên giao diện Jamovi cung cấp các công cụ trực quan hóa dữ liệu như Bar Plot, Box Plot, Histogram, Scatter Plot, Line Plot và vijPlots?","o":["Thanh Data","Thanh Variables","Thanh Plots","Thanh Edit"],"a":2},{"n":13,"c":1,"q":"Giao diện làm việc chính của phần mềm Jamovi được thiết kế gồm mấy cửa sổ làm việc?","o":["1 cửa sổ duy nhất","2 cửa sổ chính","3 cửa sổ riêng biệt","4 cửa sổ con"],"a":1},{"n":14,"c":1,"q":"Một nghiên cứu tiến hành khảo sát thu nhập của 300 hộ gia đình trên địa bàn để ước lượng và suy rộng mức thu nhập trung bình của toàn bộ các hộ dân trong thành phố. Nghiên cứu này thuộc loại hình phân tích nào?","o":["Phân tích suy luận (Inferential Analysis)","Phân tích mô tả (Descriptive Analysis)","Phân tích chuỗi thời gian (Time-series Analysis)","Phân tích khám phá (Exploratory Analysis)"],"a":0},{"n":15,"c":1,"q":"Dữ liệu thu thập từ câu hỏi đo lường mức độ đồng ý theo thang Likert 5 mức độ (từ 1: Hoàn toàn không đồng ý đến 5: Hoàn toàn đồng ý) được xếp vào phân loại dữ liệu nào?","o":["Thang đo định danh (Nominal).","Thang đo thứ bậc (Ordinal).","Thang đo khoảng (Interval).","Thang đo tỷ lệ (Ratio)."],"a":1},{"n":16,"c":1,"q":"Theo nguyên tắc tổ chức dữ liệu trong Jamovi, cấu trúc của bảng dữ liệu được quy định như thế nào?","o":["Mỗi hàng là một biến (câu hỏi), mỗi cột là thông tin của một người trả lời.","Mỗi cột là một biến (câu hỏi), mỗi hàng là thông tin của một người trả lời.","Một ô có thể chứa đồng thời nhiều câu trả lời khác nhau.","Tên biến phải viết bằng tiếng Việt có dấu và có khoảng trắng."],"a":1},{"n":17,"c":1,"q":"Đối với câu hỏi có nhiều lựa chọn (Multiple Choice) trong phiếu khảo sát, nguyên tắc khai báo biến trong Jamovi là gì?","o":["Gộp tất cả các lựa chọn vào trong cùng một biến định lượng.","Khai báo thành biến định danh duy nhất.","Không thể đưa câu hỏi nhiều lựa chọn vào phần mềm Jamovi.","Mỗi lựa chọn hoặc phương án trả lời nên khai báo thành một biến nhị phân riêng biệt (chọn = 1, không chọn = 0)."],"a":3},{"n":18,"c":1,"q":"Quy tắc đặt tên biến (Variable Name) trong Jamovi để tránh lỗi phần mềm là:","o":["Tên biến viết dài, có dấu cách và chứa ký tự đặc biệt như @, #, $.","Tên biến bắt buộc phải viết bằng chữ số ở đầu.","Tên biến nên ngắn gọn, viết liền không dấu, không nên có khoảng trắng và không chứa ký tự lạ.","Tên biến phải giống hoàn toàn nội dung câu hỏi trong phiếu điều tra."],"a":2},{"n":19,"c":1,"q":"So sánh giữa hai hình thức nhập dữ liệu vào Jamovi, ưu điểm lớn nhất của phương pháp Nhập gián tiếp (Import từ Excel/CSV) so với Nhập trực tiếp là gì?","o":["Không cần kiểm tra lại nhãn biến sau khi nhập.","Tốc độ đưa dữ liệu vào phần mềm nhanh hơn nhiều, tránh sai sót gõ phím và phù hợp với các bộ dữ liệu lớn đã được mã hóa sẵn từ trước.","Phần mềm tự động đổi tên biến thành tiếng Việt có dấu.","Tự động loại bỏ hoàn toàn các quan sát bị khuyết (Missing)."],"a":1},{"n":20,"c":1,"q":"Điểm khác biệt căn bản giữa thang đo thứ bậc (Ordinal) và thang đo khoảng (Interval) là gì?","o":["Thang đo thứ bậc có điểm gốc số 0 tuyệt đối, còn thang đo khoảng thì không.","Thang đo thứ bậc chỉ dùng cho biến liên tục, thang đo khoảng dùng cho biến rời rạc.","Thang đo thứ bậc chỉ phản ánh thứ tự hơn kém nhưng không đo lường được khoảng cách chênh lệch chính xác giữa các mức, trong khi thang đo khoảng có khoảng cách đều nhau.","Thang đo khoảng không thể tính được giá trị trung bình cộng."],"a":2},{"n":21,"c":1,"q":"Trong cấu trúc hai cửa sổ làm việc song song của Jamovi, khi người dùng thay đổi điều kiện lọc dữ liệu ở cửa sổ bên trái (Data), cửa sổ bên phải (Results) sẽ phản ứng như thế nào?","o":["Giữ nguyên kết quả cũ và yêu cầu người dùng nhấn nút Refresh thủ công.","Báo lỗi xung đột bộ nhớ và tự động đóng phần mềm.","Tự động cập nhật và tính toán lại toàn bộ các bảng biểu, đồ thị phân tích ngay lập tức theo dữ liệu mới.","Xóa toàn bộ kết quả đã chạy trước đó."],"a":2},{"n":22,"c":1,"q":"Tại sao biến số căn cước công dân hoặc mã số sinh viên trong bảng khảo sát nên được thiết lập kiểu đo lường là ID thay vì Continuous?","o":["Vì kiểu ID giúp tính trung bình cộng nhanh hơn.","Vì đây là biến định danh cá nhân duy nhất, không mang ý nghĩa thống kê toán học và cần loại trừ khỏi danh sách biến phân tích.","Vì kiểu Continuous không cho phép nhập các chữ số lớn hơn 100.","Vì kiểu ID tự động mã hóa dữ liệu thành biến nhị phân 0 và 1."],"a":1},{"n":23,"c":1,"q":"Khi lưu trữ một dự án phân tích đang thực hiện dở dang trên Jamovi, tại sao người dùng nên ưu tiên lưu dưới định dạng .omv thay vì xuất ra .csv?","o":["Định dạng .omv có dung lượng nhỏ hơn tệp văn bản thuần túy.","Định dạng .omv bảo toàn đồng thời cả dữ liệu thô, nhãn giá trị (Levels), công thức biến tính toán, bộ lọc và toàn bộ bảng kết quả phân tích đã chạy.","Định dạng .csv không thể mở lại được trên phần mềm Jamovi.","Định dạng .omv tự động sửa lỗi chính tả trong tên biến."],"a":1},{"n":24,"c":1,"q":"Sau khi nhập dữ liệu gián tiếp từ file Excel vào Jamovi, nếu các cột biến định tính chỉ chứa các con số 1, 2, 3... mà chưa có tên chữ hiển thị, người dùng cần làm gì?","o":["Nhấp đúp vào tiêu đề biến để mở hộp thoại Setup và gõ nhãn tương ứng cho từng số ở mục Levels.","Mở lại file Excel để gõ lại toàn bộ chữ rồi nhập lại.","Chuyển thang đo của biến về dạng ID.","Xóa biến đó và chạy lại mô hình."],"a":0},{"n":25,"c":1,"q":"Trong quy trình tái mã hóa biến bằng Transformed Variable, từ khóa $source trong biểu thức điều kiện mang ý nghĩa gì?","o":["Đại diện cho tên của thư mục lưu trữ file dữ liệu.","Đại diện cho chính giá trị của biến nguồn đang được chọn để chuyển đổi.","Đại diện cho dung lượng cỡ mẫu khảo sát.","Đại diện cho giá trị trung bình của mẫu."],"a":1},{"n":26,"c":1,"q":"Khi một biến câu hỏi khảo sát được mã hóa nhị phân: 1 = “Có chọn”, 0 = “Không chọn”. Công thức sau tại ô Formula của Computed Variable có chức năng gì: Bandat + Muadat + Tachthua + Thuedodac.","o":["Tính tổng số tiền giao dịch bất động sản của khách hàng.","Kiểm tra lỗi dữ liệu trùng lặp.","Tính điểm trung bình hài lòng về đất đai.","Đếm tổng số lượng dịch vụ/thủ tục mà mỗi cá nhân đã lựa chọn tham gia."],"a":3},{"n":27,"c":1,"q":"Định dạng tệp dữ liệu chuẩn gốc của phần mềm Jamovi lưu giữ đầy đủ dữ liệu, nhãn giá trị và các lệnh lọc Filters có phần mở rộng là gì?","o":[".xlsx",".sav",".omv",".csv"],"a":2},{"n":28,"c":1,"q":"Quy trình thao tác để mở (nhập gián tiếp) một tệp dữ liệu sẵn có từ máy tính vào Jamovi là:","o":["Menu biểu tượng 3 dấu gạch ngang (góc trên bên trái) > Open > Browse.","Data > Compute.","Variables > Transform.","Edit > Paste Special."],"a":0},{"n":29,"c":1,"q":"Trong hộp thoại thiết lập biến (Setup), mục Levels được dùng để làm gì?","o":["Nhập công thức tính toán đại số.","Đặt điều kiện lọc dòng.","Khai báo các mức giá trị số và gắn nhãn diễn giải cho biến định tính hoặc thang đo Likert.","Vẽ đồ thị phân tán."],"a":2},{"n":30,"c":1,"q":"Một bảng hỏi khảo sát thu thập thông tin về \"Mức thu nhập hàng tháng (triệu đồng)\" và \"Xếp loại học lực (Xuất sắc, Giỏi, Khá, Trung bình)\". Cặp thang đo tương ứng lần lượt cho hai biến này trong Jamovi là:","o":["Nominal và Ordinal","Interval và Nominal","Continuous (Ratio) và Ordinal","Ordinal và Continuous"],"a":2},{"n":31,"c":1,"q":"Một nghiên cứu sử dụng dữ liệu doanh thu 5 năm của 50 doanh nghiệp niêm yết để xây dựng mô hình ước lượng mức doanh thu kỳ vọng trong năm tiếp theo. Hoạt động này thuộc giai đoạn phân tích dữ liệu nào?","o":["Phân tích mô tả (Descriptive Analysis)","Phân tích dự đoán (Predictive Analysis)","Phân tích chẩn đoán (Diagnostic Analysis)","Làm sạch dữ liệu (Data Cleaning)"],"a":1},{"n":32,"c":1,"q":"Sinh viên nhập dữ liệu từ phiếu khảo sát giấy vào Jamovi và đặt tên cho câu hỏi số 1 là 1_Gioi tinh. Phần mềm cảnh báo tên biến không hợp lệ. Cách sửa tên biến nào sau đây tuân thủ đúng quy tắc của Jamovi?","o":["@Gioi tinh_1","1-Gioitinh","Gioitinh_1","Gioitinh@1"],"a":2},{"n":33,"c":2,"q":"Để tạo một biến mới bằng cách tính toán trung bình cộng hoặc cộng tổng từ các biến đã có, người dùng sử dụng công cụ nào trên thanh Data?","o":["Filters","Compute","Transform","Setup"],"a":1},{"n":34,"c":2,"q":"Khi cần mã hóa lại một biến định lượng thành các nhóm phân loại, công cụ nào trên thanh Data là phù hợp và tối ưu nhất?","o":["Transform","Paste","Compute","Setup"],"a":0},{"n":35,"c":2,"q":"Trong Jamovi, hàm nào sau đây được sử dụng trong ô công thức (Formula) để tính trị tuyệt đối theo từng dòng quan sát?","o":["SUM","MEAN","ABS","VAR"],"a":2},{"n":36,"c":2,"q":"Công cụ Filters trên thanh công cụ Data của Jamovi được sử dụng cho mục đích chính nào?","o":["Sắp xếp dữ liệu theo thứ tự từ bé đến lớn.","Thiết lập điều kiện lọc để chọn lọc tạm thời một nhóm quan sát thỏa mãn tiêu chí đưa vào phân tích.","Đổi tên hàng loạt biến trong tệp dữ liệu.","Gộp hai tệp dữ liệu khác nhau thành một tệp duy nhất."],"a":1},{"n":37,"c":2,"q":"Trong cửa sổ tạo biến tính toán (Computed Variable), hàm nào được dùng để tính tổng giá trị của các biến được liệt kê trong ngoặc theo từng dòng quan sát?","o":["MEAN()","SUM()","STDEV()","MEDIAN()"],"a":1},{"n":38,"c":2,"q":"Trong hộp thoại thiết lập biến (Setup), mục Data type cung cấp ba lựa chọn định dạng kiểu dữ liệu cơ bản nào?","o":["Nominal, Ordinal, Continuous","Integer, Decimal, Text","Measure, ID, Filter","Mean, Median, Mode"],"a":1},{"n":39,"c":2,"q":"Đặc điểm nào sau đây là đúng về tính năng lọc dữ liệu (Filters) trong Jamovi?","o":["Khi lọc, các dòng không thỏa mãn điều kiện sẽ bị xóa vĩnh viễn khỏi tệp tin.","Filters chỉ áp dụng được cho dữ liệu dạng chuỗi ký tự.","Lọc dữ liệu không xóa dòng gốc, các quan sát không thỏa mãn điều kiện bị loại trừ tạm thời khỏi các phép tính phân tích.","Muốn phục hồi dữ liệu ban đầu thì phải nhập lại toàn bộ file."],"a":2},{"n":40,"c":2,"q":"Đối với câu hỏi có nhiều lựa chọn (Multiple Choice) trong phiếu khảo sát, nguyên tắc khai báo biến trong Jamovi là gì?","o":["Gộp tất cả các lựa chọn vào trong cùng một biến định lượng.","Mỗi lựa chọn hoặc phương án nên khai báo thành một biến nhị phân riêng biệt (chọn = 1, không chọn = 0).","Không thể đưa câu hỏi nhiều lựa chọn vào phần mềm Jamovi.","Khai báo thành biến định danh duy nhất."],"a":1},{"n":41,"c":2,"q":"Quy tắc đặt tên biến (Variable Name) trong Jamovi để tránh lỗi phần mềm là:","o":["Tên biến viết dài, có dấu cách và chứa ký tự đặc biệt như @, #, $.","Tên biến phải giống hoàn toàn nội dung câu hỏi trong phiếu điều tra.","Tên biến bắt buộc phải viết bằng chữ số ở đầu.","Tên biến nên ngắn gọn, viết liền không dấu, không có khoảng trắng và không chứa ký tự lạ."],"a":3},{"n":42,"c":2,"q":"So sánh giữa hai hình thức nhập dữ liệu vào Jamovi, ưu điểm lớn nhất của phương pháp Nhập gián tiếp (Import từ Excel/CSV) so với Nhập trực tiếp là gì?","o":["Không cần kiểm tra lại nhãn biến sau khi nhập.","Tốc độ đưa dữ liệu vào phần mềm nhanh hơn nhiều, tránh sai sót gõ phím và phù hợp với các bộ dữ liệu lớn đã được mã hóa sẵn từ trước.","Phần mềm tự động đổi tên biến thành tiếng Việt có dấu.","Tự động loại bỏ hoàn toàn các quan sát bị khuyết (Missing)."],"a":1},{"n":43,"c":2,"q":"Sau khi nhập dữ liệu gián tiếp từ file Excel vào Jamovi, nếu các cột biến định tính chỉ chứa các con số 1, 2, 3... mà chưa có tên chữ hiển thị, người dùng cần làm gì?","o":["Nhấp đúp vào tiêu đề biến để mở hộp thoại Setup và gõ nhãn tương ứng cho từng số ở mục Levels.","Nhấp đúp vào tiêu đề biến để mở hộp thoại Plots và gõ nhãn tương ứng cho từng số ở mục Levels.","Nhấp đúp vào tiêu đề biến để mở hộp thoại File và gõ nhãn tương ứng cho từng số ở mục Levels.","Nhấp đúp vào tiêu đề biến để mở hộp thoại Data và gõ nhãn tương ứng cho từng số ở mục Levels."],"a":0},{"n":44,"c":2,"q":"Trong quy trình tạo biến mới bằng Transformed Variable, từ khóa $source trong biểu thức điều kiện mang ý nghĩa gì?","o":["Đại diện cho tên của thư mục lưu trữ file dữ liệu.","Đại diện cho giá trị của biến nguồn đang được chọn để chuyển đổi.","Đại diện cho dung lượng cỡ mẫu khảo sát.","Đại diện cho giá trị của biến mã hóa đang được chọn để chuyển đổi."],"a":1},{"n":45,"c":2,"q":"Sự khác biệt cốt lõi giữa việc dùng công thức (X1 + X2 + X3)/3 và hàm MEAN(X1, X2, X3) trong công cụ Compute khi dữ liệu có ô bị khuyết (Missing) là gì?","o":["Hai công thức luôn cho kết quả giống hệt nhau trong mọi trường hợp.","(X1 + X2 + X3)/3 sẽ trả về giá trị khuyết (trống) nếu chỉ cần 1 biến bị thiếu, còn MEAN(X1, X2, X3) vẫn tính trung bình trên các biến có dữ liệu.","Hàm MEAN() chỉ dùng cho biến định tính, còn phép chia dùng cho biến định lượng.","Phép chia tự động thay thế ô khuyết bằng giá trị 0 trước khi tính."],"a":1},{"n":46,"c":2,"q":"Khi sử dụng tính năng Transform (tái mã hóa biến), điều gì xảy ra nếu người dùng không thiết lập điều kiện else use ... ở dòng cuối cùng của quy tắc chuyển đổi?","o":["Phần mềm tự động gán giá trị bằng 0 cho các trường hợp còn lại.","Phần mềm báo lỗi và không cho phép tạo biến mới.","Các quan sát không thỏa mãn bất kỳ điều kiện if nào phía trên sẽ nhận giá trị khuyết thiếu (Missing/trống).","Các quan sát còn lại giữ nguyên giá trị gốc ban đầu của biến nguồn."],"a":2},{"n":47,"c":2,"q":"Một biến định tính Khuvuc có 3 giá trị: 1 = Nội thành, 2 = Ngoại thành, 3 = Hải đảo. Khi viết công thức lọc trên thanh Filters để chỉ giữ lại nhóm Nội thành, người dùng cần nhập biểu thức nào?","o":["Khuvuc = 1","Khuvuc == 1","Khuvuc != 1","$source == 1"],"a":1},{"n":48,"c":2,"q":"Trong bảng dữ liệu Jamovi, khi một bộ lọc (Filter) đang ở trạng thái kích hoạt (Active), dấu hiệu trực quan nào giúp người dùng nhận biết các dòng dữ liệu bị loại trừ khỏi phân tích?","o":["Các dòng bị loại trừ bị xóa mất số thứ tự hàng.","Các dòng bị loại trừ bị làm mờ đi và xuất hiện dấu gạch chéo (hoặc biểu tượng loại trừ) ở đầu dòng.","Toàn bộ chữ trong các dòng bị loại trừ chuyển sang màu đỏ.","Phần mềm ẩn hoàn toàn các dòng đó khỏi màn hình hiển thị."],"a":1},{"n":49,"c":2,"q":"Quan sát quy tắc thiết lập biến chuyển đổi (TRANSFORMED VARIABLE) để mã hóa biến Tuoi thành Nhomtuoi:\n\t if $source < 40 use 1\n\t if $source <= 50 use 2\n\tif $source <= 60 use 3\n\telse use 4\nMột cá nhân tham gia khảo sát có độ tuổi chính xác là 50 tuổi. Sau khi chuyển đổi, giá trị của biến Nhomtuoi được gán cho cá nhân này là bao nhiêu?","o":["Nhóm 1.","Nhóm 2.","Nhóm 3.","Nhóm 4."],"a":1},{"n":50,"c":2,"q":"Một nhà nghiên cứu có 3 biến khảo sát: GiaCa, ChatLuong, PhucVu. Để tính chỉ số hài lòng trung bình nhưng bỏ qua không tính toán đối với những dòng bị thiếu dữ liệu (missing), công thức nào sau đây được sử dụng trong Jamovi?","o":["(GiaCa + ChatLuong + PhucVu) / 3","AVERAGE_ALL(GiaCa, ChatLuong,PhucVu)","SUM(GiaCa, ChatLuong, PhucVu) / 3","MEAN(GiaCa, ChatLuong, PhucVu)"],"a":3},{"n":51,"c":2,"q":"Trong quy trình tái mã hóa biến bằng Transformed Variable, từ khóa $source trong biểu thức điều kiện mang ý nghĩa gì?","o":["Đại diện cho tên của thư mục lưu trữ file dữ liệu.","Đại diện cho chính giá trị của biến nguồn đang được chọn để chuyển đổi.","Đại diện cho dung lượng cỡ mẫu khảo sát.","Đại diện cho giá trị trung bình của mẫu."],"a":1},{"n":52,"c":2,"q":"Khi một biến câu hỏi khảo sát được mã hóa nhị phân: 1 = 'Có chọn', 0 = 'Không chọn'. Công thức sau tại ô Formula của Computed Variable có chức năng gì: = Bandat + Muadat + Tachthua + Thuedodac","o":["Tính tổng số tiền giao dịch bất động sản của khách hàng.","Kiểm tra lỗi dữ liệu trùng lặp.","Tính điểm trung bình hài lòng về đất đai.","Đếm tổng số lượng dịch vụ/thủ tục mà mỗi cá nhân đã lựa chọn tham gia."],"a":3},{"n":53,"c":2,"q":"Quan sát công thức tạo biến bằng Computed Variable = MEAN(SHL1, SHL2, SHL3). Ý nghĩa của thao tác này là:","o":["Tính giá trị trung bình chung của toàn bộ mẫu khảo sát cho biến SHL1.","Tạo biến mới có giá trị ở mỗi dòng bằng trung bình cộng điểm số của 3 biến SHL1, SHL2, SHL3 của chính người trả lời đó.","Đếm số lượng người trả lời 3 câu hỏi trên.","Tìm giá trị lớn nhất trong 3 biến."],"a":1},{"n":54,"c":2,"q":"Khi đang bật bộ lọc dữ liệu (Filter), nếu người dùng muốn hủy bỏ bộ lọc để toàn bộ 100% dữ liệu ban đầu được đưa trở lại phân tích, thao tác là:","o":["Gạt công tắc active sang trạng thái tắt hoặc xóa công thức trong ô lọc và nhấn Enter (hoặc bấm dấu X để xóa Filter).","Xóa file dữ liệu và tạo lại từ đầu.","Nhấn nút Compute.","Xuất bảng dữ liệu ra file PDF."],"a":0},{"n":55,"c":2,"q":"Để tạo biến phân loại trình độ từ biến Hocvan (gồm 5 bậc: 1-Phổ thông, 2-Trung cấp, 3-Cao đẳng, 4-Đại học, 5-Sau đại học) thành 2 nhóm: 'Dưới Đại học' (mã 1) và 'Đại học trở lên' (mã 2). Quy tắc cấu hình trong hộp thoại Transform là:","o":["if $source <= 3 use 1; else use 2","if $source == 4 use 1; else use 2","if $source >= 1 use 2; else use 1","if $source < 5 use 1; else use 2"],"a":0},{"n":56,"c":2,"q":"Một phiếu khảo sát bị lỗi nhập liệu: câu hỏi thang đo Likert từ 1 đến 5 nhưng nhân viên nhập nhầm các giá trị 99 thành dữ liệu hợp lệ. Để khai báo cho Jamovi tự động hiểu con số 99 là giá trị khuyết thiếu (Missing value) và loại khỏi tính toán, người dùng cần thao tác như thế nào?","o":["Xóa thủ công từng ô số 99 trong bảng dữ liệu.","Dùng bộ lọc xóa toàn bộ dòng chứa số 99.","Mở hộp thoại Variables của biến đó, tại ô Missing values nhập số 99.","Mở hộp thoại Setup của biến đó, tại ô Missing values nhập số 99."],"a":3},{"n":57,"c":2,"q":"Khi một biến câu hỏi khảo sát được mã hóa nhị phân: 1 = ‘Có chọn’, 0 = ‘Không chọn’. Công thức sau tại ô Formula của Computed Variable có chức năng gì: Bandat + Muadat + Tachthua + Thuedodac.","o":["Tính tổng số lượng tiền giao dịch bất động sản của mẫu nghiên cứu.","Kiểm tra lỗi dữ liệu trùng lặp.","Tính điểm trung bình hài lòng về đất đai.","Đếm tổng số lượng dịch vụ hoặc thủ tục mà mỗi cá nhân đã lựa chọn."],"a":3},{"n":58,"c":2,"q":"Biến DiemTB là biến điểm trung bình học tập (thang điểm 10). Để tạo biến phân loại học lực Xeploai theo quy tắc: dưới 5.0 là 1 (Yếu), từ 5.0 đến dưới 8.0 là 2 (Khá), từ 8.0 trở lên là 3 (Giỏi). Cấu hình điều kiện nào trong Transform là chính xác?","o":["if $source <= 5 use 1; if $source <= 8 use 2; else use 3","if $source < 5 use 1; if $source < 8 use 2; else use 3","if $source > 5 use 1; if $source > 8 use 2; else use 3","if $source == 5 use 1; if $source == 8 use 2; else use 3"],"a":1},{"n":59,"c":2,"q":"Một phiếu khảo sát thiết kế câu hỏi: \"Anh/Chị biết đến sản phẩm qua kênh nào? (Có thể chọn nhiều đáp án): [1] Facebook, [2] TikTok, [3] Bạn bè giới thiệu\". Sau khi mã hóa thành 3 biến nhị phân Kenh_FB, Kenh_TT, Kenh_BB (1 = Có, 0 = Không), sinh viên muốn lọc ra những khách hàng sử dụng mạng xã hội (có chọn Facebook hoặc TikTok). Công thức lọc đúng là:","o":["Kenh_FB == 1 and Kenh_TT == 1","Kenh_FB == 1 or Kenh_TT == 1","Kenh_FB + Kenh_TT == 0","Kenh_BB == 1"],"a":1},{"n":60,"c":2,"q":"Một nghiên cứu cần lọc ra tệp khách hàng mục tiêu từ bảng khảo sát để chạy phân tích riêng, với điều kiện khách hàng đó phải thuộc độ tuổi từ 25 đến 45 tuổi (biến Tuoi) và có mức thu nhập từ 15 triệu đồng/tháng trở lên (biến Thunhap). Công thức nhập vào thanh Filters của Jamovi để thực hiện yêu cầu trên là:","o":["Tuoi >= 25 or Tuoi <= 45 or Thunhap >= 15","25 <= Tuoi <= 45 and Thunhap > 15","Tuoi >= 25 and Tuoi <= 45 and Thunhap >= 15","Tuoi == 25 and Tuoi == 45 and Thunhap == 15"],"a":2},{"n":61,"c":3,"q":"Khi lập bảng chéo (Contingency Tables) giữa hai biến định tính trong Jamovi, nên sắp xếp nào sau đây được khuyến nghị nhằm tối ưu giao diện trực quan?","o":["Biến có ít giá trị đưa vào Rows, biến nhiều giá trị đưa vào Columns.","Biến có nhiều giá trị đưa vào Rows, biến có ít giá trị đưa vào Columns.","Đưa biến định lượng vào Rows, biến định tính vào Columns.","Bắt buộc đưa biến vào Layers trước khi đưa vào Rows hoặc Columns."],"a":1},{"n":62,"c":3,"q":"Để khảo sát mối liên hệ giữa 3 biến định tính trong bảng chéo, biến phân nhóm thứ ba sẽ được đưa vào ô nào trong cửa sổ thiết lập của Jamovi?","o":["Counts","Split by","Layers","Facet"],"a":2},{"n":63,"c":3,"q":"Khi lập bảng chéo giữa các biến định tính trong Jamovi (Contingency Tables), để bảng kết quả hiển thị số lượng quan sát thực tế thu thập được, người dùng cần mở rộng mục Cells và tích chọn ô nào?","o":["Expected counts","Total percentages","Column percentages","Observed counts"],"a":3},{"n":64,"c":3,"q":"Đại lượng thống kê mô tả nào đo lường giá trị nằm ở chính giữa của dãy số liệu đã được sắp xếp theo thứ tự tăng dần hoặc giảm dần?","o":["Trung bình cộng (Mean)","Trung vị (Median)","Độ lệch chuẩn (Standard Deviation)","Phương sai (Variance)"],"a":1},{"n":65,"c":3,"q":"Trong giao diện Analyses > Exploration > Descriptives, để xuất hiện bảng phân phối tần số cho các biến định tính, người dùng cần tích chọn mục nào?","o":["Frequency tables","Split by","Bar plot","Shapiro-Wilk"],"a":0},{"n":66,"c":3,"q":"Loại biểu đồ nào phù hợp nhất để kiểm tra trực quan hình dáng phân phối chuẩn của một biến định lượng?","o":["Pie chart","Histogram","Scatter plot","Line plot"],"a":2},{"n":67,"c":3,"q":"Khi muốn nghiên cứu phân bố kết hợp giữa hai đặc tính định tính của đối tượng khảo sát trên phần mềm Jamovi, công cụ thống kê mô tả phù hợp nhất được lựa chọn là gì?","o":["Bảng tần số một biến (Frequency table)","Bảng chéo (Contingency Tables)","Thống kê mô tả từng biến (Descriptives)","Biểu đồ hộp (Box plot)"],"a":1},{"n":68,"c":3,"q":"Khi trình bày báo cáo kết quả thống kê mô tả cho một biến định lượng, nhóm các tham số nào dưới đây là tối thiểu phải có?","o":["Mean, Median, Mode, Quartiles","Mean, Standard deviation, Minimum, Maximum","Variance, Minimum, Maximum, Sum","Mean, Variance, Skewness, Kurtosis"],"a":1},{"n":69,"c":3,"q":"Trong thao tác thiết lập bảng chéo phân tích hai biến định tính trên Jamovi, quy tắc sắp xếp giao diện nào sau đây giúp bảng kết quả hiển thị tối ưu và dễ quan sát nhất?","o":["Đưa biến có ít giá trị biểu diễn vào ô Rows, biến có nhiều giá trị vào ô Columns.","Thứ tự đưa biến vào ô Rows hay Columns hoàn toàn không ảnh hưởng đến cách trình bày bảng.","Đưa cả hai biến vào ô Rows để sắp xếp theo hàng dọc.","Đưa biến có nhiều giá trị biểu diễn vào ô Rows, biến có ít giá trị vào ô Columns"],"a":3},{"n":70,"c":3,"q":"Trong phần mềm Jamovi, kiểu thiết lập biến nào được dùng để nhận diện đối tượng hoặc số thứ tự từng dòng dữ liệu và không được đưa vào phân tích thống kê?","o":["Nominal","ID","Continuous","Ordinal"],"a":1},{"n":71,"c":3,"q":"Để thống kê tần số và tỷ lệ lựa chọn của câu hỏi có nhiều sự lựa chọn (Multiple Response) trong Jamovi, ta truy cập mô-đun nào?","o":["Data > Transform > Compute","Plots > vijPlots > Multiple Response > Frequencies","Analyses > Regression > Linear Regression","Analyses > Factor > Principal Component"],"a":1},{"n":72,"c":3,"q":"Theo quy chuẩn báo cáo khoa học, khi trình bày thống kê mô tả cho một biến định lượng, tối thiểu cần có bộ 4 chỉ số cơ bản nào?","o":["Mean, Standard deviation (SD), Minimum, Maximum.","Mean, Median, Mode, Sum.","Skewness, Kurtosis, Variance, Range.","Quartiles, Median, Variance, Standard deviation."],"a":0},{"n":73,"c":3,"q":"Khi thực hiện thống kê câu hỏi nhiều lựa chọn trong Jamovi qua mô-đun vijPlots, nếu bảng kết quả hiển thị nhưng không đếm được số liệu (kết quả bị trống), nguyên nhân và cách khắc phục là:","o":["Cài đặt lại phần mềm Jamovi phiên bản mới nhất.","Vào thanh Data, chuyển tạm thời thang đo của các biến khảo sát về dạng Continuous.","Xóa toàn bộ các dòng có dữ liệu bị khuyết (Missing).","Đưa biến vào ô Grouping Variable thay vì ô Option Variables."],"a":1},{"n":74,"c":3,"q":"Quan sát bảng phân tích mức độ hài lòng (SHL) theo từng nhóm nghề nghiệp dưới đây. Nhóm nghề nghiệp nào có mức độ hài lòng đồng đều nhất (ý kiến ít bị phân tán/biến thiên nhất)?","o":["Công nhân","Cán bộ công chức (CBCC)","Kinh doanh buôn bán (KDBB)","Khác"],"a":2,"t":[[["SHL theo nhóm","N","Missing","Mean","Median","SD","Min","Max"],["Công nhân","18","0","3,33","3,00","1,029","1,67","5,00"],["CBCC","44","0","4,05","4,00","0,770","2,00","5,00"],["KDBB","43","0","3,81","4,00","0,732","2,00","5,00"],["Khác","45","0","3,58","4,00","1,021","1,33","5,00"]]]},{"n":75,"c":3,"q":"Khi cấu hình vẽ biểu đồ trực quan hóa dữ liệu trong Jamovi qua công cụ vijPlots, sự khác biệt căn bản giữa biến định tính và biến định lượng là:","o":["Biến định tính vẽ ở mục Continuous, biến định lượng vẽ ở mục Categorical.","Biến định lượng vẽ các biểu đồ thuộc Continuous, biến định tính vẽ các biểu đồ thuộc Categorical.","Cả hai nhóm biến đều bắt buộc vẽ trong biểu đồ đường Line Plot.","Biến định lượng chỉ có thể vẽ biểu đồ tròn, biến định tính chỉ vẽ biểu đồ cột."],"a":1},{"n":76,"c":3,"q":"Khi đánh giá mức độ phân tán của một biến định lượng, chỉ tiêu nào sau đây được xác định bằng hiệu số giữa giá trị quan sát lớn nhất (Maximum) và giá trị quan sát nhỏ nhất (Minimum)?","o":["Giá trị lớn nhất (Maximum)","Trung vị (Median)","Khoảng biến thiên (Range)","Tổng (Sum)"],"a":2},{"n":77,"c":3,"q":"Trong bảng chéo (Contingency Tables) trên Jamovi, nếu muốn biết tổng tỷ lệ phần trăm của từng ô so với toàn bộ mẫu khảo sát, người dùng cần tích chọn mục nào trong phần Cells?","o":["Row percentages","Column percentages","Total percentages","Expected counts"],"a":2},{"n":78,"c":3,"q":"Khi so sánh hai tập dữ liệu có cùng giá trị trung bình, tập dữ liệu nào có giá trị Độ lệch chuẩn (Standard Deviation) nhỏ hơn sẽ phản ánh điều gì?","o":["Tập dữ liệu đó có nhiều giá trị ngoại lai hơn.","Các giá trị quan sát tập trung sát quanh giá trị trung bình và đồng đều hơn.","Tổng số quan sát của tập dữ liệu đó nhỏ hơn.","Tập dữ liệu đó chắc chắn có phân phối lệch phải."],"a":1},{"n":79,"c":3,"q":"Khi lập bảng phân phối tần số cho một biến định tính trên Jamovi, cột % of Total phản ánh chỉ tiêu nào?","o":["Số lượng quan sát thực tế của từng nhóm.","Tỷ lệ phần trăm cộng dồn từ nhóm đầu tiên đến nhóm hiện tại.","Tỷ lệ phần trăm của từng nhóm so với tổng số quan sát của toàn bộ mẫu.","Giá trị trung bình của từng nhóm phân loại."],"a":2},{"n":80,"c":3,"q":"Để so sánh điểm đánh giá trung bình về sự hài lòng (biến định lượng SHL) giữa các nhóm đối tượng có trình độ học vấn khác nhau (biến định tính Hocvan) bằng Jamovi, thao tác đặt biến nào sau đây là chính xác?","o":["Vào Analyses > Exploration > Descriptives, đưa Hocvan vào ô Variables và SHL vào ô Split by.","Vào Analyses > Exploration > Descriptives, đưa SHL vào ô Variables và Hocvan vào ô Split by.","Vào Analyses > Frequencies > Contingency Tables, đưa SHL vào Rows và Hocvan vào Columns.","Vào Plots > vijPlots > Bar plot (Categorical), đưa SHL vào Category Axis và Hocvan vào Group."],"a":1},{"n":81,"c":3,"q":"Cho bảng chéo thống kê Học vấn theo Nghề nghiệp mẫu 150 người dưới đây:\nCon số % within row = 44,4% ở nhóm Công nhân có trình độ Trung cấp phản ánh ý nghĩa nào sau đây?","o":["Trong tổng số 150 người khảo sát, có 44,4% người là Công nhân trình độ Trung cấp.","Trong tổng số những người có trình độ Trung cấp, có 44,4% người làm nghề Công nhân.","Trong riêng nhóm Công nhân, có 44,4% người đạt trình độ Trung cấp.","Có 44,4% Công nhân có trình độ Cao đẳng hoặc Đại học."],"a":2,"t":[[["Nghề nghiệp","Chỉ tiêu","Trung cấp","Cao đẳng","Đại học","Sau đại học","Total"],["Công nhân","Observed\n% within row","8\n44,4%","5\n27,8%","4\n22,2%","1\n5,6%","18\n100,0%"],["CBCC","Observed\n% within row","2\n4,5%","1\n2,3%","31\n70,5%","10\n22,7%","44\n100,0%"]]]},{"n":82,"c":3,"q":"Khi cấu hình vẽ biểu đồ trực quan hóa dữ liệu trong Jamovi qua công cụ vijPlots, sự khác biệt căn bản giữa biến định tính và biến định lượng là:","o":["Biến định tính vẽ ở mục Continuous, biến định lượng vẽ ở mục Categorical.","Biến định lượng vẽ các biểu đồ thuộc Continuous, biến định tính vẽ các biểu đồ thuộc Categorical.","Cả hai nhóm biến đều bắt buộc vẽ trong biểu đồ đường Line Plot.","Biến định lượng chỉ có thể vẽ biểu đồ tròn, biến định tính chỉ vẽ biểu đồ tán xạ."],"a":1},{"n":83,"c":3,"q":"Để thống kê tần số và tỷ lệ lựa chọn của câu hỏi có nhiều sự lựa chọn (Multiple Response) trong Jamovi, ta truy cập mô-đun nào?","o":["Data > Transform > Compute","Plots > vijPlots > Multiple Response > Frequencies","Analyses > Regression > Linear Regression","Analyses > Factor > Principal Component"],"a":1},{"n":84,"c":3,"q":"Quan sát bảng kết quả thống kê mô tả biến Tuổi của 150 đối tượng khảo sát dưới đây. Nhận định nào sau đây là chính xác nhất về đặc điểm độ tuổi của mẫu khảo sát?","o":["Độ tuổi trung bình của mẫu là 8,28 tuổi và người trẻ nhất tham gia là 0 tuổi.","50% số người trong mẫu có độ tuổi từ 51 tuổi trở xuống và 50% có độ tuổi từ 51 tuổi trở lên.","Độ tuổi xuất hiện nhiều nhất trong mẫu chắc chắn là 73 tuổi.","Có 8 người không trả lời câu hỏi về độ tuổi khảo sát."],"a":1,"t":[[["Variable","N","Missing","Mean","Median","SD","Minimum","Maximum"],["Tuoi","150","0","51,0","51,0","8,28","32,0","73,0"]]]},{"n":85,"c":3,"q":"Khi thực hiện thống kê câu hỏi nhiều lựa chọn trong Jamovi qua mô-đun vijPlots, nếu bảng kết quả hiển thị nhưng không đếm được số liệu (kết quả bị trống), nguyên nhân và cách khắc phục là:","o":["Vào thanh Data, chuyển tạm thời thang đo của các biến khảo sát về dạng Continuous.","Cài đặt lại phần mềm Jamovi phiên bản mới nhất.","Xóa toàn bộ các dòng có dữ liệu bị khuyết (Missing).","Đưa biến vào ô Grouping Variable thay vì ô Option Variables."],"a":0},{"n":86,"c":3,"q":"Bảng thống kê mô tả biến SDA1nguoi (Số đáp án một người chọn) từ 150 người khảo sát cho kết quả sau. Ý nghĩa đầy đủ của bảng kết quả sau là gì?","o":["Không có ai chọn nhiều hơn 1 đáp án trong khảo sát.","Trung bình mỗi người chọn xấp xỉ 1,853 đáp án; người chọn ít nhất là 1 đáp án và nhiều nhất là 3 đáp án.","Có 73,6% số người từ chối tham gia trả lời câu hỏi.","Trung bình mỗi người chọn xấp xỉ 2,000 đáp án; người chọn ít nhất là 1 đáp án và nhiều nhất là 3 đáp án."],"a":1,"t":[[["Biến số","N","Missing","Mean","Median","SD","Min","Max"],["SDA1nguoi","150","0","1,853","2,000","0,736","1,000","3,000"]]]},{"n":87,"c":3,"q":"Trong giao diện cấu hình biểu đồ Bar chart (Continuous) của mô-đun vijPlots trên Jamovi, để biểu đồ hiển thị giá trị trung bình (Mean) của biến định lượng trên đỉnh mỗi cột thay vì các đại lượng khác, tại tùy chọn Statistic bạn cần chọn tham số nào?","o":["Counts","Mean","Sum","Median"],"a":1},{"n":88,"c":3,"q":"Để so sánh điểm đánh giá trung bình về SHL (sự hài lòng) giữa các nhóm đối tượng có trình độ học vấn khác nhau (biến định tính Hocvan) trên Jamovi, thao tác đặt biến nào sau đây là chính xác?","o":["Vào Analyses > Exploration > Descriptives, đưa Hocvan vào ô Variables và SHL vào ô Split by.","Vào Analyses > Exploration > Descriptives, đưa SHL vào ô Variables và Hocvan vào ô Split by.","Vào Analyses > Frequencies > Contingency Tables, đưa SHL vào Rows và Hocvan vào Columns.","Vào Plots > vijPlots > Bar plot (Categorical), đưa SHL vào Category Axis và Hocvan vào Group."],"a":1},{"n":89,"c":3,"q":"Kết quả thống kê mô tả cho biến thang đo Likert SHL2 (Sự hài lòng 2) (đánh giá từ 1: Rất không đồng ý đến 5: Rất đồng ý, N=150) thu được như bảng sau:\nNhận xét nào sau đây là chính xác nhất về xu hướng phản hồi của đối tượng khảo sát?","o":["Đa số người khảo sát không đồng ý với phát biểu SHL2 vì Mean < 4,00.","Tất cả người tham gia khảo sát đều chọn mức 4 (Đồng ý).","Dữ liệu có độ phân tán rất lớn và không có giá trị trung tâm.","Xu hướng câu trả lời nghiêng về mức độ đồng ý đối với phát biểu SHL2."],"a":3,"t":[[["Biến","N","Missing","Mean","Median","SD","Minimum","Maximum"],["SHL2","150","0","3,77","4,00","0,956","1","5"]]]},{"n":90,"c":3,"q":"Khi trình bày báo cáo kết quả thống kê mô tả cho một biến định lượng, nhóm các tham số nào dưới đây tối thiểu phải có?","o":["Mean, Standard deviation, Minimum, Maximum.","Mean, Median, Mode, Quartiles.","Variance, Minimum, Maximum, Sum.","Mean, Variance, Skewness, Kurtosis."],"a":0},{"n":91,"c":3,"q":"Cho bảng phân phối tần số biến Nghenghiep (Nghề nghiệp) thu được từ Jamovi dưới đây. Ý nghĩa chính xác của con số 41,3% tại dòng CBCC (Cán bộ công chức) ở cột Cumulative % là gì?","o":["Tỷ lệ cán bộ công chức trong toàn bộ mẫu khảo sát đạt 41,3%.","Tổng tần số tích lũy của hai nhóm Công nhân và Cán bộ công chức chiếm 41,3% tổng số mẫu khảo sát.","Tỷ lệ cán bộ công chức chưa đạt mức hài lòng tối thiểu là 41,3%.","Tỷ lệ những người làm kinh doanh buôn bán (KDBB) và cán bộ công chức cộng lại là 41,3%."],"a":1,"t":[[["Nghenghiep","Counts","% of Total","Cumulative %"],["Công nhân","18","12,0%","12,0%"],["CBCC","44","29,3%","41,3%"],["KDBB","43","28,7%","70,0%"],["Khác","45","30,0%","100,0%"]]]},{"n":92,"c":3,"q":"Quan sát bảng phân tích mức độ SHL (sự hài lòng) theo từng nhóm nghề nghiệp dưới đây. Nhóm nghề nghiệp nào có mức độ hài lòng đồng đều nhất (ý kiến ít bị phân tán/biến thiên nhất)?","o":["Công nhân","Cán bộ công chức (CBCC)","Khác","Kinh doanh buôn bán (KDBB)"],"a":3,"t":[[["SHL theo nhóm","N","Missing","Mean","Median","SD","Min","Max"],["Công nhân","18","0","3,33","3,00","1,029","1,67","5,00"],["CBCC","44","0","4,05","4,00","0,770","2,00","5,00"],["KDBB","43","0","3,81","4,00","0,732","2,00","5,00"],["Khác","45","0","3,58","4,00","1,021","1,33","5,00"]]]},{"n":93,"c":3,"q":"Trong bảng thống kê tần số câu hỏi nhiều lựa chọn (Multiple Response), chỉ số % of Cases khác với chỉ số % of Responses ở điểm nào?","o":["% of Cases tính tỷ lệ dựa trên tổng số lượt lựa chọn, còn % of Responses tính trên tổng số người khảo sát.","% of Cases tính tỷ lệ số người chọn đáp án đó trên tổng số người khảo sát, còn % of Responses tính tỷ lệ trên tổng số lượt lựa chọn.","Cả hai chỉ số này luôn có giá trị bằng nhau trong mọi trường hợp.","% of Cases luôn có tổng bằng 100%, còn % of Responses có tổng lớn hơn 100%."],"a":1},{"n":94,"c":3,"q":"Để tính tổng số lượng đáp án mà mỗi cá nhân đã lựa chọn trong một câu hỏi nhiều lựa chọn (các biến thành phần được mã hóa 0 và 1), quy trình thao tác trên Jamovi là gì?","o":["Vào Analyses > Exploration > Descriptives, đưa tất cả các biến thành phần vào ô Variables.","Vào Plots > vijPlots > Multiple Response > Frequencies.","Vào Analyses > Frequencies > Contingency Tables, tích chọn Observed counts và Row percentages.","Vào Data > Compute, tạo biến mới bằng công thức tổng các biến thành phần (`Biến 1 + Biến 2 + ...`), sau đó chạy Descriptives cho biến mới tạo."],"a":3},{"n":95,"c":3,"q":"Bạn muốn vẽ biểu đồ cột thể hiện điểm hài lòng trung bình (SHL - biến định lượng) theo từng nhóm Nghề nghiệp (Nghenghiep - biến định tính) và chia chi tiết theo Giới tính (Gioitinh). Menu thao tác trong mô-đun “vijPlots” là gì?","o":["Plots > vijPlots > chọn Bar plot ở phần Categorical.","Plots > vijPlots > chọn Box plot ở phần Categorical.","Plots > vijPlots > chọn Bar chart ở phần Continuous.","Analyses > Exploration > Descriptives > Plots."],"a":2},{"n":96,"c":3,"q":"Trong giao diện cấu hình biểu đồ Bar chart (Continuous) của mô-đun vijPlots trên Jamovi, để biểu đồ hiển thị giá trị trung bình của biến định lượng trên đỉnh mỗi cột thay vì các đại lượng khác, tại tùy chọn Statistic bạn cần chọn tham số nào?","o":["Counts","Mean","Sum","Median"],"a":1},{"n":97,"c":3,"q":"Cho bảng kết quả thống kê câu hỏi nhiều lựa chọn về nhu cầu giao dịch đất đai (N=150 người khảo sát):\nTrung bình mỗi người tham gia khảo sát đã chọn bao nhiêu đáp án?","o":["2,16 đáp án","1,00 đáp án","1,44 đáp án","0,90 đáp án"],"a":2,"t":[[["Tên đáp án (Options)","Counts (Số lượt chọn)","% of Responses","% of Cases"],["Bandat","135","62,5%","90,0%"],["ĐK_bảo_đảm","80","37,0%","53,3%"],["Muadat","1","0,5%","0,7%"],["Total","216","100,0%","144,0%"]]]},{"n":98,"c":3,"q":"Dựa vào bảng phân phối tần số biến Học vấn (Hocvan) dưới đây. Tỷ lệ người tham gia khảo sát có trình độ học vấn từ Cao đẳng trở lên chiếm bao nhiêu phần trăm tổng thể mẫu?","o":["52,7%","62,7%","74,7%","90%"],"a":2,"t":[[["Hocvan","Counts","% of Total","Cumulative %"],["Bậc phổ thông","13","8,7%","8,7%"],["Trung cấp","25","16,6%","25,3%"],["Cao đẳng","18","12,0%","37,3%"],["Đại học","79","52,7%","90,0%"],["Sau đại học","15","10,0%","100,0%"],["Total","150","100,0%",""]]]},{"n":99,"c":3,"q":"Một bộ dữ liệu có 3 biến nhị phân đại diện cho các nhu cầu thủ tục đất đai: Bandat, Muadat, Tachthua (được mã hóa: 1 là 'Có chọn', 0 là 'Không chọn'). Để tạo biến mới Tong_nhucau biểu diễn tổng số nhu cầu của mỗi người, công thức nhập tại ô Formula trong cửa sổ Data > Compute của Jamovi là:","o":["COUNT(Bandat, Muadat, Tachthua)","Bandat + Muadat + Tachthua","Bandat AND Muadat AND Tachthua","MEAN(Bandat, Muadat, Tachthua)"],"a":1},{"n":100,"c":3,"q":"Cho bảng tổng hợp số lượt chọn (Observed Counts) câu hỏi nhiều lựa chọn theo nghề nghiệp dưới đây. Trong nhóm nghề nghiệp Công nhân, mỗi người được khảo sát đã lựa chọn trung bình bao nhiêu lượt chọn?","o":["1,00 lượt/người","1,72 lượt/người","2,16 lượt/người","0,58 lượt/người"],"a":1,"t":[[["Options","Công nhân","CBCC","KDBB","Khác","Overall"],["Bandat","17","38","39","41","135"],["ĐK_bảo_đảm","14","23","19","24","80"],["Muadat","0","1","0","0","1"],["Total (lượt chọn)","31","62","58","65","216"],["Number of cases (người)","18","44","43","45","150"]]]},{"n":101,"c":3,"q":"Quan sát bảng thống kê mô tả mức chi tiêu hàng tháng (triệu đồng) của hai nhóm khách hàng: Nhóm A (Mean = 12,5; SD = 4,8) và Nhóm B (Mean = 12,2; SD = 1,5). Nhận định nào sau đây là chính xác?","o":["Nhóm A có mức chi tiêu đồng đều hơn Nhóm B.","Mức chi tiêu trung bình của hai nhóm tương đương nhau, nhưng mức chi tiêu của Nhóm B ổn định và ít phân tán hơn Nhóm A.","Nhóm B có mức chi tiêu cao nhất vượt trội so với Nhóm A.","Dữ liệu của Nhóm A bị lỗi nhập liệu do SD lớn hơn 4."],"a":1},{"n":102,"c":3,"q":"Một bảng phân phối tần số biến Danhgia (gồm 4 mức: Kém, Trung bình, Khá, Tốt) của 200 khách hàng có các giá trị tần số (Counts) lần lượt là: Kém = 10; Trung bình = 30; Khá = 90; Tốt = 70. Giá trị tần suất tích lũy (Cumulative %) tại dòng mức đánh giá Khá là bao nhiêu?","o":["45,0%","65,0%","80,0%","20,0%"],"a":1},{"n":103,"c":3,"q":"Cho bảng chéo thống kê tình trạng việc làm sau tốt nghiệp theo Giới tính của 200 sinh viên: Nhóm Nam (tổng 80 sinh viên): có 64 sinh viên đã có việc làm; Nhóm Nữ (tổng 120 sinh viên): có 102 sinh viên đã có việc làm. Nếu hiển thị chỉ số phần trăm theo hàng (% within row), tỷ lệ sinh viên đã có việc làm trong riêng nhóm Nữ là bao nhiêu?","o":["51,0%","61,4%","85,0%","80,0%"],"a":2},{"n":104,"c":3,"q":"Cho bảng kết quả thống kê câu hỏi nhiều lựa chọn về nhu cầu giao dịch đất đai (N=150 người khảo sát):\nTrung bình mỗi người tham gia khảo sát đã chọn bao nhiêu đáp án?","o":["2,16 đáp án","1,00 đáp án","1,44 đáp án","0,90 đáp án"],"a":2,"t":[[["Tên đáp án (Options)","Counts (Số lượt chọn)","% of Responses","% of Cases"],["Bán đất","135","62,5%","90,0%"],["Đăng ký bảo_đảm","80","37,0%","53,3%"],["Mua đất","1","0,5%","0,7%"],["Total","216","100,0%","144,0%"]]]},{"n":105,"c":3,"q":"Một bộ dữ liệu có 3 biến nhị phân đại diện cho các nhu cầu thủ tục đất đai: Bandat, Muadat, Tachthua (được mã hóa: 1 là 'Có chọn', 0 là 'Không chọn'). Để tạo biến mới Tong_nhucau biểu diễn tổng số nhu cầu của mỗi người, công thức nhập tại ô Formula trong cửa sổ Data > Compute của Jamovi là:","o":["Bandat + Muadat + Tachthua","COUNT(Bandat, Muadat, Tachthua)","Bandat AND Muadat AND Tachthua","MEAN(Bandat, Muadat, Tachthua)"],"a":0},{"n":106,"c":3,"q":"Bạn muốn vẽ biểu đồ cột thể hiện điểm hài lòng trung bình (SHL - biến định lượng) theo từng nhóm Nghề nghiệp (Nghenghiep - biến định tính) và chia chi tiết theo Giới tính (Gioitinh). Menu thao tác chính xác trong modul `vijPlots` là gì?","o":["Plots > vijPlots > chọn Bar plot ở phần Categorical","Plots > vijPlots > chọn Bar chart ở phần Continuous","Plots > vijPlots > chọn Box plot ở phần Categorical","Analyses > Exploration > Descriptives > Plots"],"a":1},{"n":107,"c":3,"q":"Dựa vào bảng phân phối tần số biến Hocvan (Học vấn) dưới đây. Tỷ lệ người tham gia khảo sát có trình độ học vấn từ Cao đẳng trở lên chiếm bao nhiêu phần trăm tổng thể mẫu?","o":["52,7%","62,7%","74,7%","90%"],"a":2,"t":[[["Hocvan","Counts","% of Total","Cumulative %"],["Bậc phổ thông","13","8,7%","8,7%"],["Trung cấp","25","16,6%","25,3%"],["Cao đẳng","18","12,0%","37,3%"],["Đại học","79","52,7%","90,0%"],["Sau đại học","15","10,0%","100,0%"],["Total","150","100,0%",""]]]},{"n":108,"c":3,"q":"Một bộ dữ liệu có 3 biến nhị phân đại diện cho các nhu cầu thủ tục đất đai: Bandat, Muadat, Tachthua (được mã hóa: 1 là Có chọn, 0 là Không chọn). Để tạo biến mới Tongnhucau (Tổng số nhu cầu) của mỗi người, công thức nhập tại ô Formula trong cửa sổ Data > Compute của Jamovi là:","o":["Bandat + Muadat + Tachthua","COUNT(Bandat, Muadat, Tachthua)","Bandat AND Muadat AND Tachthua","MEAN(Bandat, Muadat, Tachthua)"],"a":0},{"n":109,"c":3,"q":"Cho bảng tổng hợp số lượt chọn (Observed Counts) câu hỏi nhiều lựa chọn theo nghề nghiệp dưới đây. Trong nhóm nghề nghiệp công nhân, mỗi người được khảo sát đã lựa chọn trung bình bao nhiêu lượt chọn?","o":["1,00 lượt/người.","1,72 lượt/người.","2,16 lượt/người.","1,41 lượt/người."],"a":1,"t":[[["Options","Công nhân","CBCC","KDBB","Khác","Overall"],["Bandat","17","38","39","41","135"],["ĐKbaodam","14","23","19","24","80"],["Muadat","0","1","0","0","1"],["Total (lượt chọn)","31","62","58","65","216"],["Number of cases (người)","18","44","43","45","150"]]]},{"n":110,"c":3,"q":"Quan sát bảng tổng hợp giá trị trung bình mức độ hài lòng (Mean of SHL) theo Nghề nghiệp và Giới tính dưới đây. Kết luận nào sau đây là chính xác nhất khi so sánh sự hài lòng giữa các nhóm?","o":["Nhóm nam Cán bộ công chức (CBCC) có mức độ hài lòng trung bình cao nhất là 4,06 điểm.","Nam giới ở tất cả các nhóm nghề nghiệp đều có mức hài lòng thấp hơn nữ giới.","Nữ công nhân có điểm hài lòng trung bình cao hơn nam công nhân.","Điểm hài lòng của nam giới làm kinh doanh buôn bán (KDBB) là 3,82 điểm"],"a":0,"t":[[["Nghenghiep","Mean SHL (Nữ)","Mean SHL (Nam)","Mean chung"],["Công nhân","3,27","3,36","3,33"],["CBCC","4,00","4,06","4,05"],["KDBB","3,81","3,82","3,81"],["Khác","3,58","3,57","3,58"]]]},{"n":111,"c":4,"q":"Kiểm định Levene's test trong các phân tích Independent Samples T-Test và One-Way ANOVA được dùng để kiểm tra giả định nào?","o":["Giả định phân phối chuẩn của dữ liệu.","Giả định bằng nhau về phương sai giữa các nhóm.","Giả định tính độc lập của các quan sát.","Giả định tuyến tính giữa các biến."],"a":1},{"n":112,"c":4,"q":"Trong các phép kiểm định thống kê dưới đây, kiểm định nào được sử dụng để phát hiện hiện tượng tự tương quan bậc 1 của phần dư trong mô hình hồi quy tuyến tính?","o":["Mann-Whitney U test","Wilcoxon signed-rank test","Kruskal-Wallis test","Durbin-Watson test"],"a":3},{"n":113,"c":4,"q":"Trong giao diện kiểm định Independent Samples T-Test trên phần mềm Jamovi, biến định tính dùng để chia mẫu thành hai nhóm so sánh (ví dụ: Giới tính gồm Nam và Nữ) được đưa vào ô nào?","o":["Dependent Variables","Grouping Variable","Covariates","Split by"],"a":1},{"n":114,"c":4,"q":"Trong kiểm định giả thuyết thống kê, sai lầm loại I xảy ra khi nào?","o":["Bác bỏ giả thuyết H0 khi H0 thực sự đúng.","Chấp nhận giả thuyết H0 khi H0 thực sự sai.","Bác bỏ giả thuyết H0 khi H0 thực sự sai.","Chấp nhận giả thuyết H0 khi H0 thực sự đúng."],"a":0},{"n":115,"c":4,"q":"Để so sánh giá trị trung bình của một biến định lượng với một con số/chuẩn mực cụ thể cho trước, ta sử dụng kiểm định nào sau đây?","o":["Independent Samples T-Test.","Paired Samples T-Test.","One-Sample T-Test.","One-Way ANOVA."],"a":2},{"n":116,"c":4,"q":"Để so sánh giá trị trung bình của cùng một biến định lượng giữa hai nhóm đối tượng hoàn toàn độc lập (như so sánh giữa Nam và Nữ), quy trình thực hiện trong Jamovi là:","o":["Analyses > T-Tests > Independent Samples T-Test.","Analyses > T-Tests > Paired Samples T-Test.","Analyses > ANOVA > One-Way ANOVA.","Analyses > Frequencies > Contingency Tables."],"a":0},{"n":117,"c":4,"q":"Khi kiểm tra phân phối chuẩn của biến định lượng bằng biểu đồ trên phần mềm Jamovi, hai công cụ trực quan nào được sử dụng phổ biến nhất?","o":["Box plot và Bar chart.","Histogram và Q-Q plot.","Scatter plot và Pie chart.","Line chart và Histogram."],"a":1},{"n":118,"c":4,"q":"Kiểm định Shapiro-Wilk được sử dụng nhằm mục đích chính nào sau đây?","o":["Kiểm tra tính độ lập của hai biến định tính.","Kiểm tra sự đồng nhất phương sai giữa các nhóm.","Kiểm tra giả thuyết dữ liệu tuân theo phân phối chuẩn.","So sánh trung vị của hai tổng thể độc lập."],"a":2},{"n":119,"c":4,"q":"Khi cần so sánh giá trị trung bình của một biến định lượng giữa hai nhóm độc lập nhưng dữ liệu không đáp ứng giả định phân phối chuẩn, phép kiểm định phi tham số nào thường được sử dụng thay thế Independent Samples t-test??","o":["Wilcoxon signed-rank.","Kruskal-Wallis.","Mann-Whitney U.","Chi-square độc lập."],"a":2},{"n":120,"c":4,"q":"Để thực hiện kiểm tra phân phối chuẩn của biến định lượng bằng biểu đồ trên Jamovi, người phân tích cần thực hiện như thế nào?","o":["Analyses > T-Tests > One Sample T-Test.","Analyses > Exploration > Descriptives.","Analyses > ANOVA > One-Way ANOVA.","Analyses > Frequencies > Contingency Tables."],"a":1},{"n":121,"c":4,"q":"Để thực hiện phép kiểm định so sánh giá trị trung bình của hai tổng thể độc lập trên Jamovi, lựa chọn nào sau đây là đúng?","o":["Analyses > T-Tests > One Sample T-Test.","Analyses > T-Tests > Paired Samples T-Test.","Analyses > T-Tests > Independent Samples T-Test.","Analyses > ANOVA > One-Way ANOVA."],"a":2},{"n":122,"c":4,"q":"Để so sánh giá trị trung bình của cùng một biến định lượng giữa hai nhóm đối tượng hoàn toàn độc lập (như so sánh giữa Nam và Nữ), quy trình thực hiện trong Jamovi là:","o":["Analyses > T-Tests > Independent Samples T-Test.","Analyses > T-Tests > Paired Samples T-Test.","Analyses > ANOVA > One-Way ANOVA.","Analyses > Frequencies > Contingency Tables."],"a":0},{"n":123,"c":4,"q":"Khi kiểm tra phân phối chuẩn của biến định lượng bằng biểu đồ trên phần mềm Jamovi, hai công cụ trực quan nào được sử dụng phổ biến nhất?","o":["Box plot và Bar chart.","Histogram và Q-Q plot.","Scatter plot và Pie chart.","Line chart và Histogram."],"a":1},{"n":124,"c":4,"q":"Kiểm định nào sau đây được sử dụng khi muốn so sánh trung bình của hai biến định lượng trên cùng một nhóm đối tượng ở hai thời điểm khác nhau (trước - sau)?","o":["Independent Samples T-Test","Paired Samples T-Test","One-Sample T-Test","One-Way ANOVA"],"a":1},{"n":125,"c":4,"q":"Để so sánh giá trị trung bình của một biến định lượng giữa từ 3 nhóm độc lập trở lên, phương pháp phân tích nào được sử dụng?","o":["Independent Samples T-Test","Paired Samples T-Test","One-Sample T-Test","One-Way ANOVA"],"a":3},{"n":126,"c":4,"q":"Nguyên tắc cơ bản để đưa ra quyết định bác bỏ hay không bác bỏ giả thuyết H0 dựa vào giá trị p-value (với mức ý nghĩa alpha = 0,05) là:","o":["Nếu p-value >= 0,05 thì bác bỏ H0 (chấp nhận đối thuyết H1).","Nếu p-value < 0,05 thì bác bỏ H0 (chấp nhận đối thuyết H1).","Nếu p-value = 0,05 thì dữ liệu bị lỗi.","Nếu p-value > 0,05 thì bác bỏ đối thuyết H1 và bác bỏ luôn H0.."],"a":1},{"n":127,"c":4,"q":"Trong kiểm tra phân phối chuẩn của biến định lượng, hệ số Skewness và Kurtosis của một phân phối chuẩn lý tưởng có giá trị lần lượt là:","o":["Skewness = 1; Kurtosis = 0.","Skewness ≈ 0; Excess Kurtosis ≈ 0 (hoặc Pearson Kurtosis = 3).","Skewness > 0; Kurtosis < 0.","Skewness = -1; Kurtosis = 1."],"a":1},{"n":128,"c":4,"q":"Trong bảng kết quả hậu nghiệm Tukey sau ANOVA, so sánh cặp giữa nhóm CBCC (Cán bộ công chức) và KDBB (kinh doanh buôn bán) hiển thị: Mean difference = 0,282, p-value = 0,417. Kết quả này cho biết điều gì?","o":["Nhóm CBCC có điểm trung bình lớn hơn nhóm KDBB và khác biệt này có ý nghĩa thống kê.","Chưa có đủ bằng chứng để kết luận có sự khác biệt có ý nghĩa thống kê về điểm trung bình giữa hai nhóm này.","Nhóm KDBB có điểm trung bình cao hơn nhóm CBCC đáng kể.","Cặp nhóm này có phương sai không đồng nhất nên giá trị p bị sại."],"a":1},{"n":129,"c":4,"q":"Trích xuất kết quả Paired Samples T-Test giữa hai lần đo điểm kỹ năng trước huấn luyện (KNL1) và sau huấn luyện (KNL2) cho thấy: Mean difference = -0,65, p = 0,002. Ý nghĩa của kết quả này là gì?","o":["Điểm kỹ năng trung bình giảm đi sau huấn luyện, khác biệt không có ý nghĩa.","Có sự cải thiện (tăng) điểm kỹ năng trung bình ở lần đo thứ hai và khác biệt này có ý nghĩa thống kê.","Điểm kỹ năng của tất cả các học viên đều tăng đồng đều 0,65 điểm.","Phép đo độc lập hoàn toàn nên kết quả chênh lệch trung bình không đáng tin cậy."],"a":1},{"n":130,"c":4,"q":"Nghiên cứu nào sau đây cần sử dụng kiểm định Independent Samples T-Test để phân tích dữ liệu?","o":["So sánh điểm thi của cùng một lớp sinh viên trước và sau khi học phụ đạo.","So sánh mức thu nhập trung bình của người lao động giữa 3 miền Bắc, Trung, Nam.","So sánh mức chi tiêu trung bình hàng tháng giữa nhóm khách hàng Nam và nhóm khách hàng Nữ.","Kiểm tra xem độ tuổi trung bình của khách hàng có bằng 35 tuổi hay không."],"a":2},{"n":131,"c":4,"q":"Trong kiểm định Chi-square về tính độc lập giữa hai biến định tính, điều kiện tiêu chuẩn về tần số kỳ vọng (Expected count) để kết quả kiểm định đảm bảo độ tin cậy là gì?","o":["Tất cả các ô trong bảng đều phải có tần số quan sát lớn hơn 30.","Không có quá 20% số ô trong bảng có tần số kỳ vọng nhỏ hơn 5 (và không có ô nào có tần số kỳ vọng nhỏ hơn 1).","Tần số kỳ vọng phải luôn bằng tần số quan sát ở mọi ô.","Tổng tần số kỳ vọng của toàn bảng phải bằng 100."],"a":1},{"n":132,"c":4,"q":"Trong bảng kết quả Independent Samples T-Test so sánh điểm hài lòng giữa nhóm Khách hàng mới (nhóm 1) và Khách hàng cũ (nhóm 2), giá trị chênh lệch trung bình (Mean difference) hiển thị là -0,45 (p = 0,004). Con số âm này cho biết điều gì?","o":["Phép kiểm định bị lỗi vì chênh lệch trung bình không được mang dấu âm.","Điểm hài lòng trung bình của nhóm Khách hàng mới thấp hơn nhóm Khách hàng cũ 0,45 điểm.","Điểm hài lòng trung bình của nhóm Khách hàng mới cao hơn nhóm Khách hàng cũ 0,45 điểm.","Không có sự khác biệt có ý nghĩa thống kê giữa hai nhóm khách hàng."],"a":1},{"n":133,"c":4,"q":"Phát biểu nào sau đây giải thích đúng bản chất của mức ý nghĩa alpha = 0,05 trong kiểm định giả thuyết thống kê?","o":["Xác suất để giả thuyết H0 đúng là 5%.","Mức rủi ro tối đa (5%) mà nhà nghiên cứu chấp nhận khi mắc sai lầm loại I (bác bỏ H0 trong khi thực tế H0 đúng).","Độ chính xác của phần mềm Jamovi đạt 95%.","Có 5% dữ liệu trong mẫu nghiên cứu bị sai lệch."],"a":1},{"n":134,"c":4,"q":"Phép kiểm định Paired Samples T-test tập trung phân tích tham số nào sau đây?","o":["Trung bình của biến chênh lệch giữa hai lần đo trên cùng đối tượng.","Trung bình của hai nhóm đối tượng hoàn toàn tách biệt nhau.","Tàn số quan sát giữa hai biến định tính độc lập.","Thứ hạng trung bình của ba nhóm độc lập trở lên."],"a":0},{"n":135,"c":4,"q":"Trong kiểm tra phân phối chuẩn của biến định lượng, hệ số Skewness và Kurtosis của một phân phối chuẩn lý tưởng có giá trị lần lượt là:","o":["Skewness = 1; Kurtosis = 0.","Skewness ≈ 0; Excess Kurtosis ≈ 0 (hoặc Pearson Kurtosis = 3).","Skewness > 0; Kurtosis < 0.","Skewness = -1; Kurtosis = 1."],"a":1},{"n":136,"c":4,"q":"Giảng viên thực hiện kiểm định One-Sample T-Test đối với biến điểm hài lòng (SHL), với giá trị kiểm định (Test value) = 4 (giả thuyết H₁: μ ≠ 4). Kết quả Jamovi cho thấy Student’s t = −3,36; df = 149; p < 0,001. Nhận định nào sau đây chính xác?","o":["Điểm hài lòng trung bình bằng 4 một cách tuyệt đối.","Phép kiểm định t bị mất tính bền vững do cỡ mẫu quá lớn.","Điểm hài lòng trung bình mẫu lớn hơn 4 có ý nghĩa thống kê ở mức 5%.","Có đủ bằng chứng thống kê để kết luận điểm hài lòng trung bình tổng thể khác 4; kết quả t âm cho thấy trung bình mẫu thấp hơn 4."],"a":3},{"n":137,"c":4,"q":"Một bảng kết quả Independent Samples T-Test cho biến Tuoi theo Giới tính hiển thị: Student’s t = 1,19, df = 148, p = 0,237. Với mức ý nghĩa alpha = 0,05, kết luận nào sau đây là đúng?","o":["Có sự khác biệt có ý nghĩa thống kê về tuổi trung bình giữa Nam và Nữ.","Không phát hiện khác biệt có ý nghĩa thống kê về tuổi trung bình giữa nhóm Nam và Nữ.","Nhóm Nữ có độ tuổi trung bình cao hơn nhóm Nam một cách rõ rệt.","Cỡ mẫu 150 không đủ điều kiện để đưa ra bất kỳ kết luận nào."],"a":1},{"n":138,"c":4,"q":"Nguyên tắc cơ bản để đưa ra quyết định bác bỏ hay không bác bỏ giả thuyết H0 dựa vào giá trị p-value (với mức ý nghĩa alpha = 0,05) là:","o":["Nếu p-value >= 0,05 thì bác bỏ H0 (chấp nhận đối thuyết H1).","Nếu p-value < 0,05 thì bác bỏ H0 (chấp nhận đối thuyết H1).","Nếu p-value = 0,05 thì dữ liệu bị lỗi.","Nếu p-value > 0,05 thì bác bỏ đối thuyết H1 và bác bỏ luôn H0."],"a":1},{"n":139,"c":4,"q":"Khi kiểm tra giả định phân phối chuẩn bằng kiểm định Shapiro-Wilk, phát biểu nào sau đây phản ánh đúng bản chất của giá trị p (p-value)?","o":["Nếu p < 0,05, dữ liệu có phân phối khác biệt với phân phối chuẩn lý thuyết.","Nếu p < 0,05, dữ liệu có phân phối không khác biệt với phân phối chuẩn lý thuyết.","Giá trị p càng nhỏ thì dữ liệu càng gần với phân phối chuẩn.","Giá trị p phản ánh mức độ bất đối xứng (Skewness) của hình dáng biểu đồ."],"a":0},{"n":140,"c":4,"q":"Trong bảng kết quả hậu nghiệm Tukey sau ANOVA, so sánh cặp giữa nhóm CBCC (Cán bộ công chức) và KDBB (Kinh doanh buôn bán) hiển thị: Mean difference = 0,282, p-value = 0,417. Kết quả này cho biết điều gì?","o":["Nhóm CBCC có điểm trung bình lớn hơn nhóm KDBB và khác biệt này có ý nghĩa thống kê.","Nhóm KDBB có điểm trung bình cao hơn nhóm CBCC đáng kể.","Chưa có đủ bằng chứng để kết luận có sự khác biệt có ý nghĩa thống kê về điểm trung bình giữa hai nhóm này.","Cặp nhóm này có phương sai không đồng nhất nên giá trị p bị sai."],"a":2},{"n":141,"c":4,"q":"Một bảng kết quả Independent Samples T-Test cho biến Tuoi theo Giới tính hiển thị: Student’s t = 1,19, df = 148, p = 0,237. Với mức ý nghĩa alpha = 0,05, kết luận nào sau đây là đúng?","o":["Có sự khác biệt có ý nghĩa thống kê về tuổi trung bình giữa Nam và Nữ.","Không phát hiện khác biệt có ý nghĩa thống kê về tuổi trung bình giữa nhóm Nam và Nữ.","Nhóm Nữ có độ tuổi trung bình cao hơn nhóm Nam một cách rõ rệt.","Cỡ mẫu 150 không đủ điều kiện để đưa ra bất kỳ kết luận nào."],"a":1},{"n":142,"c":4,"q":"Cho kết quả kiểm định phân phối chuẩn Shapiro-Wilk của biến Tuổi (Tuoi) từ Jamovi như sau. Kết luận nào sau đây là chính xác với mức ý nghĩa 5%?","o":["Biến Tuoi không có phân phối chuẩn vì p-value < 0,05.","Biến Tuoi có phân phối chuẩn vì p-value = 0,624 > 0,05, không có bằng chứng bác bỏ H0.","Biến Tuoi có trung bình bằng 0,993.","Cần chuyển sang kiểm định phi tham số ngay lập tức."],"a":1,"t":[[["Variable","N","Mean","SD","Shapiro-Wilk W","p-value"],["Tuoi","150","51,04","8,28","0,993","0,624"]]]},{"n":143,"c":4,"q":"Một nghiên cứu muốn kiểm định xem độ tuổi trung bình của tổng thể có bằng 50 hay không. Kết quả One Sample T-Test thu được như sau. Nhận định nào sau đây là đúng?","o":["Độ tuổi trung bình thực tế chắc chắn bằng 51,040 tuổi.","Độ tuổi trung bình khác biệt rõ rệt so với 50 tuổi ở mức ý nghĩa 5%.","Vì p-value = 0,126 > 0,05 nên chưa có đủ cơ sở khẳng định độ tuổi trung bình của tổng thể khác 50.","Kiểm định t không có giá trị thống kê."],"a":2,"t":[[["Biến","Mean","Test value","Student's t","df","p-value","Mean difference"],["Tuoi","51,040","50","1,538","149","0,126","1,040"]]]},{"n":144,"c":4,"q":"Trong phân tích phương sai One-Way ANOVA, bên cạnh giả định về mẫu ngẫu nhiên và phân phối chuẩn, một điều kiện bắt buộc khác là:","o":["Phương sai giữa các nhóm phải đồng nhất (bằng nhau).","Cỡ mẫu giữa tất cả các nhóm bắt buộc phải bằng nhau tuyệt đối.","Tất cả các biến phải là biến định danh.","Hệ số tương quan Pearson phải lớn hơn 0,8."],"a":0},{"n":145,"c":4,"q":"Bảng kết quả kiểm định phi tham số Wilcoxon Signed-Rank so sánh điểm đánh giá cơ sở vật chất CSVC1 và CSVC6 thu được như sau. Ý nghĩa của kết luận trên là gì?","o":["Điểm đánh giá CSVC1 không khác biệt so với CSVC6 vì p < 0,001.","Điểm đánh giá CSVC1 cao hơn CSVC6 một cách có ý nghĩa thống kê rất cao (p < 0,001).","Có 150 cặp đối tượng có giá trị hoàn toàn bằng nhau vì p < 0,001.","CSVC6 được đánh giá tốt hơn CSVC1 vì p < 0,001."],"a":1,"t":[[["Cặp biến","Mean Biến 1","Mean Biến 2","Wilcoxon W","p-value"],["CSVC1 - CSVC6","3,827","3,213","2401,5","< 0,001"]]]},{"n":146,"c":4,"q":"Một sinh viên phân tích biến định lượng điểm thỏa mãn công việc. Khi vẽ đồ thị Q-Q plot, sinh viên thấy các điểm dữ liệu phân tán bám sát đường tham chiếu, nhưng kiểm định Shapiro-Wilk lại cho (p=0,042) do cỡ mẫu rất lớn (n=800). Theo khuyến cáo tài liệu, sinh viên nên làm gì?","o":["Bắt buộc bỏ kiểm định tham số, chuyển ngay sang phi tham số.","Kết hợp thông tin trực quan từ biểu đồ Q-Q plot, Histogram và tính bền vững của mẫu lớn để tiếp tục xem xét kiểm định tham số.","Xóa bớt dữ liệu để giá trị p của Shapiro-Wilk tăng lên (p>0,05).","Kết luận dữ liệu bị lỗi và tiến hành thu thập lại mẫu mới."],"a":1},{"n":147,"c":4,"q":"Nhà nghiên cứu muốn so sánh đánh giá về TDPV (thái độ phục vụ) giữa nhóm người có trình độ 'Trung cấp' và trình độ 'Đại học' (2 nhóm tách ra từ biến Hocvan có 5 bậc). Thao tác chuẩn bị bộ lọc dữ liệu nào trong Jamovi cần thực hiện trước khi chạy Independent Samples T-Test?","o":["Sử dụng tính năng Filters tại thanh Data để lọc: Hocvan == 'Trung cấp' or Hocvan == 'Đại học'.","Xóa thủ công tất cả các dòng dữ liệu khác trong file Excel rồi nhập lại.","Chạy One-Way ANOVA rồi tự động loại bỏ các nhóm khác.","Không cần lọc dữ liệu, phần mềm tự động nhận diện."],"a":0},{"n":148,"c":4,"q":"Khi thực hiện kiểm định One-Sample T-Test với giả thuyết đối H1: μ < 4, nếu kết quả Student's t = -3,362 và p-value hai phía là 0,001, trong Jamovi người dùng chọn tùy chọn nào ở mục Hypothesis?","o":["Hₐ: μ ≠ Test value","Hₐ: μ < Test value","Hₐ: μ > Test value","Hₐ: μ = Test value"],"a":1},{"n":149,"c":4,"q":"Giả sử khi thực hiện kiểm định t hai mẫu độc lập giữa Nam và Nữ về điểm hài lòng, kết quả kiểm định Levene cho F = 4,821, p-value = 0,030. Người nghiên cứu cần đọc kết quả kiểm định t ở dòng nào trong bảng Independent Samples T-Test?","o":["Dòng Student's t","Dòng Welch's t","Dòng Mann-Whitney U","Cả hai dòng Student's t và Welch's t"],"a":1},{"n":150,"c":4,"q":"Một doanh nghiệp muốn kiểm tra xem việc áp dụng phần mềm kế toán mới có làm giảm thời gian lập báo cáo tài chính (tính bằng giờ) của nhân viên hay không. Họ ghi nhận thời gian làm việc của cùng 35 kế toán viên trước và sau khi cài đặt phần mềm. Phép kiểm định nào là phù hợp nhất?","o":["Independent Samples T-Test","One-Sample T-Test","Paired Samples T-Test","Chi-square độc lập"],"a":2},{"n":151,"c":4,"q":"Kết quả chạy One-Way ANOVA so sánh mức lương khởi điểm theo 4 nhóm chuyên ngành đào tạo thu được: Levene's test (F = 3,45; p = 0,018); Fisher's ANOVA (F = 4,12; p = 0,008); Welch's ANOVA (F = 3,89; p = 0,011). Kết luận nào sau đây là chuẩn xác nhất ở mức ý nghĩa 5%?","o":["Phương sai đồng nhất, đọc kết quả Fisher's ANOVA (p = 0,008 < 0,05), có sự khác biệt về lương.","Phương sai không đồng nhất (p-Levene = 0,018 < 0,05), đọc kết quả Welch's ANOVA (p = 0,011 < 0,05), kết luận có sự khác biệt có ý nghĩa thống kê về mức lương khởi điểm giữa các chuyên ngành.","Không có sự khác biệt về mức lương giữa các chuyên ngành do vi phạm giả định đồng nhất phương sai.","Phải chuyển sang dùng kiểm định Chi-square vì p-Levene < 0,05."],"a":1},{"n":152,"c":4,"q":"Một cửa hàng đặt mục tiêu điểm đánh giá chất lượng phục vụ trung bình đạt mức 4,0 điểm. Kết quả chạy kiểm định One-Sample T-Test với Test value = 4 cho thấy điểm trung bình mẫu là 4,32, t = 3,15 và p = 0,002. Nhận định nào sau đây là chính xác?","o":["Điểm chất lượng phục vụ trung bình thực tế bằng đúng 4,0 điểm.","Điểm chất lượng phục vụ trung bình cao hơn mức mục tiêu 4,0 điểm một cách có ý nghĩa thống kê (p = 0,002 < 0,05).","Điểm chất lượng phục vụ trung bình thấp hơn mức mục tiêu 4,0 điểm.","Chưa có đủ bằng chứng thống kê để kết luận điểm đánh giá khác 4,0 điểm."],"a":1},{"n":153,"c":4,"q":"Một khảo sát đo lường mức độ lo lắng của khách hàng trước và sau khi sử dụng dịch vụ mới (biến Danhgia_truoc và Danhgia_sau đo theo thang đo Likert 5 bậc). Do biến là thang đo thứ bậc và phân bố hiệu số không tuân theo phân phối chuẩn, phương pháp kiểm định phù hợp nhất là:","o":["Independent Samples T-Test.","Paired Samples T-Test với kiểm định Student's t.","Kiểm định phi tham số Wilcoxon Signed-Rank Test trong Paired Samples.","Phân tích phương sai One-Way ANOVA."],"a":2},{"n":154,"c":4,"q":"Bảng kết quả Contingency Tables hiển thị giá trị tần số quan sát (Observed) của ô (Công nhân, Nữ) là 5, trong khi tần số kỳ vọng (Expected) là 6,12. Giá trị chênh lệch này cho thấy điều gì?","o":["Số lượng Nữ làm Công nhân thực tế ít hơn so với kỳ vọng nếu hai biến độc lập.","Biến giới tính và biến Nghề nghiệp phụ thuộc hoàn toàn vào nhau.","Dữ liệu tại ô này bị nhập sai sót trong quá trình khảo sát.","Tần số kỳ vọng nhỏ hơn 5 nên kiểm định Chi-square bị vô hiệu."],"a":0},{"n":155,"c":4,"q":"Nhà nghiên cứu muốn kiểm tra xem điểm đánh giá trung bình về cơ sở vật chất của khách hàng có đạt được ngưỡng mục tiêu là 4,5 điểm hay không. Phép kiểm định nào phù hợp nhất cho tình huống này?","o":["Independent Samples T-Test.","One Sample T-Test.","Paired Samples T-Test.","One-Way ANOVA."],"a":1},{"n":156,"c":4,"q":"Để đánh giá hiệu quả của một loại thuốc giảm cân mới, người ta đo trọng lượng của 50 người tham gia tại hai thời điểm: trước khi uống thuốc và sau 3 tháng sử dụng thuốc. Phép kiểm định tham số nào là phù hợp nhất để so sánh trọng lượng trung bình?","o":["Independent Samples T-Test.","One Sample T-Test.","Paired Samples T-Test.","One-Way ANOVA."],"a":2},{"n":157,"c":4,"q":"Nếu một biến phụ thuộc được đo lường bằng thang đo thứ bậc (Ordinal scale) và nhà nghiên cứu muốn so sánh phân phối thứ hạng của biến này giữa hai nhóm độc lập. Phép kiểm định nào phù hợp nhất?","o":["Student's t-test.","Welch's t-test.","Mann-Whitney U test.","Wilcoxon signed-rank test."],"a":2},{"n":158,"c":4,"q":"Cho bảng chéo kết quả giữa biến Giới tính (Nam/Nữ) và Quyết định mua (Có/Không). Biết tổng số quan sát là 100, trong đó có 40 Nam và 60 Nữ; tổng số người chọn \"Có\" là 50. Tần số kỳ vọng (Expected count) của ô (Nam, Có) bằng bao nhiêu?","o":["20","25","30","10"],"a":1},{"n":159,"c":4,"q":"Sinh viên cần so sánh điểm trung bình của một biến số giữa 5 nhóm tuổi khác nhau. Nếu kiểm định Levene cho kết quả (p = 0,012), sinh viên nên lựa chọn hàng thống kê nào trong Jamovi?","o":["Fisher's one way ANOVA.","Student's t-test.","Chi-square độc lập.","Welch's ANOVA."],"a":3},{"n":160,"c":4,"q":"Kết quả kiểm định tính đồng nhất phương sai Levene cho thấy giá trị p = 0,933. Kết luận nào sau đây là chính xác?","o":["Chưa có đủ bằng chứng để kết luận có sự khác biệt về phương sai giữa các tổng thể.","Phương sai giữa các nhóm khác biệt nhau rất lớn.","Dữ liệu phân phối lệch nghiêm trọng và phải chuyển sang phi tham số.","Mô hình ANOVA hoàn toàn không có ý nghĩa thống kê."],"a":0},{"n":161,"c":4,"q":"Cho kết quả kiểm định phương sai và phân tích One-Way ANOVA đối với chỉ tiêu Thái độ phục vụ (TDPV) theo Nghề nghiệp. Kết luận phân tích phương sai tổng quát là gì?","o":["Phương sai không đồng nhất nên kết quả ANOVA bị vô hiệu.","Phương sai giữa các nhóm đồng nhất (p-Levene = 0,716 > 0,05) và có sự khác biệt có ý nghĩa thống kê về điểm TDPV giữa các nghề nghiệp (F = 2,718, p = 0,047 < 0,05).","Tất cả các nhóm nghề nghiệp đều có điểm đánh giá hoàn toàn giống nhau.","Chỉ có nhóm Công nhân và KDBB (Kinh doanh buôn bán) khác nhau."],"a":1,"t":[[["Kiểm định","Chỉ số thống kê","df1 / df","df2","p-value"],["Homogeneity of Variances (Levene's)","F = 0.452","3","146","0.716"],["One-Way ANOVA (Fisher's)","F = 2.718","3","146","0.047"]]]},{"n":162,"c":4,"q":"Cho bảng kết quả kiểm định One-Way ANOVA của biến QTTT (Quản trị thông tin) theo các nhóm Học vấn như sau. Kết luận phân tích nào sau đây là chuẩn xác nhất?","o":["Phương sai không đồng nhất (p-Levene = 0,119 > 0,05) và có đủ cơ sở cho thấy có sự khác biệt về đánh giá QTTT giữa các bậc học vấn ở mức ý nghĩa 5% (p = 0,404 > 0,05).","Phương sai đồng nhất (p-Levene = 0,119 > 0,05) và chưa có đủ cơ sở cho thấy có sự khác biệt về đánh giá QTTT giữa các bậc học vấn ở mức ý nghĩa 5% (p = 0,404 > 0,05).","Phương sai không đồng nhất (p-Levene = 0,119 > 0,05) và chưa có đủ cơ sở cho thấy có sự khác biệt về đánh giá QTTT giữa các bậc học vấn ở mức ý nghĩa 5% (p = 0,404 > 0,05).","Phương sai đồng nhất (p-Levene = 0,119 > 0,05) và có đủ cơ sở cho thấy có sự khác biệt về đánh giá QTTT giữa các bậc học vấn ở mức ý nghĩa 5% (p = 0,404 > 0,05)."],"a":1,"t":[[["Chỉ tiêu","Thống kê","df1","df2","p-value"],["Homogeneity (Levene's)","F = 1,868","4","145","0,119"],["One-Way ANOVA (Fisher's)","F = 1,010","4","145","0,404"]]]},{"n":163,"c":4,"q":"Một cuộc khảo sát nhằm so sánh mức độ căng thẳng (biến định lượng) của nhân viên giữa ba phòng ban: Phòng Kinh doanh, Phòng Kế toán và Phòng Nhân sự. Biết rằng dữ liệu thỏa mãn các giả định tham số, nhóm nghiên cứu nên sử dụng loại kiểm định nào?","o":["Independent Samples T-Test.","Chi-square độc lập.","One-Way ANOVA.","Paired Samples T-Test."],"a":2},{"n":164,"c":4,"q":"Khi thực hiện kiểm định One-Sample T-Test trong Jamovi với giả thuyết đối H1: μ < 4, nếu kết quả Student's t = -3,362 và p-value = 0,001, người dùng chọn mục nào ở nội dung Hypothesis?","o":["Hₐ: μ < Test value","Hₐ: μ ≠ Test value","Hₐ: μ > Test value","Hₐ: μ = Test value"],"a":0},{"n":165,"c":4,"q":"Giả sử kết quả chạy One Sample T-Test cho biến SHL (sự hài lòng) với Test value = 4 thu được giá trị trung bình mẫu Mean = 3,75. Giá trị chênh lệch trung bình (Mean difference) được Jamovi báo cáo trong bảng kết quả sẽ là bao nhiêu?","o":["3,75.","0,25.","-0,25.","4,00."],"a":2},{"n":166,"c":4,"q":"Kết quả chạy Paired Samples T-Test cho cặp biến NL1 (Năng lực 1) và NL2 (Năng lực 2) hiển thị: Student’s t = 3,11, df = 149, p = 0,002, Mean difference = 0,240, với mức ý nghĩa 0,05. Kết luận nào sau đây đúng?","o":["Giá trị trung bình của NL1 lớn hơn NL2 có ý nghĩa thống kê ở mức ý nghĩa 0,05.","Giá trị trung bình của NL1 và NL2 hoàn toàn bằng nhau trong tổng thể.","Giá trị trung bình của NL1 nhỏ hơn NL2 có ý nghĩa thống kê ở mức ý nghĩa 0,05.","Phép kiểm định bị sai do trị thống kê t mang dấu dương."],"a":0},{"n":167,"c":4,"q":"Khi kiểm định ANOVA một yếu tố cho biến Năng suất theo 4 nhóm Phương pháp, bảng kết quả ghi nhận: F = 1,81; df1 = 3; df2 = 146; p = 0,148. Nhận định nào sau đây là đúng với mức ý nghĩa 5%?","o":["Phương pháp làm việc ảnh hưởng mạnh mẽ đến năng suất.","Chưa có đủ bằng chứng để kết luận có sự khác biệt có ý nghĩa thống kê về năng suất trung bình giữa các phương pháp.","Ít nhất có một phương pháp cho năng suất vượt trội.","Giả định đồng nhất phương sai đã bị vi phạm nghiêm trọng."],"a":1},{"n":168,"c":4,"q":"Cho kết quả kiểm định phương sai và phân tích One-Way ANOVA đối với chỉ tiêu Thái độ phục vụ (TDPV) theo Nghề nghiệp. Kết luận phân tích phương sai tổng quát là gì?","o":["Phương sai không đồng nhất nên kết quả ANOVA bị vô hiệu.","Phương sai giữa các nhóm đồng nhất (p-Levene = 0,616 > 0,05) và có sự khác biệt có ý nghĩa thống kê về điểm TDPV giữa các nghề nghiệp (F = 2,688, p = 0,032 < 0,05).","Tất cả các nhóm nghề nghiệp đều có điểm đánh giá hoàn toàn giống nhau.","Chỉ có nhóm Công nhân và KDBB (Kinh doanh buôn bán) khác nhau."],"a":1,"t":[[["Kiểm định","Chỉ số thống kê","df1 / df","df2","p-value"],["Homogeneity of Variances (Levene's)","F = 0.452","3","146","0.616"],["One-Way ANOVA (Fisher's)","F = 2.688","3","146","0.032"]]]},{"n":169,"c":4,"q":"Để đánh giá hiệu quả của một loại thuốc giảm cân mới, người ta đo trọng lượng của 50 người tham gia tại hai thời điểm: trước khi uống thuốc và sau 3 tháng sử dụng thuốc. Phép kiểm định tham số nào là phù hợp nhất để so sánh trọng lượng trung bình?","o":["Independent Samples T-Test.","Chi-square độc lập.","One-Way ANOVA","Paired Samples T-Test."],"a":3},{"n":170,"c":4,"q":"Quan sát bảng phân tích mối liên hệ giữa Trình độ học vấn (5 bậc) và Nghề nghiệp (4 nhóm) gồm 20 ô dữ liệu. Kết quả kiểm định Chi-square cho thấy χ² = 64,456, p = 3,44e-9. Bảng có 10 ô có tần số kỳ vọng Expected count < 5. Nhận xét nào sau đây là đúng về giá trị kiểm định này?","o":["Kiểm định đủ điều kiện áp dụng vì tỷ lệ số ô có kỳ vọng < 5 là 50%.","Chỉ cần tăng độ tin cậy lên 99% là sử dụng được.","Kiểm định chưa đủ điều kiện áp dụng vì tỷ lệ số ô có kỳ vọng < 5 là 50%.","Đây là hiện tượng bình thường khi bảng có từ 100 quan sát trở lên."],"a":2,"t":[[["Chỉ tiêu kiểm định","Giá trị thống kê","Df","p-value","Đánh giá điều kiện mẫu"],["Chi-Square (χ²)","64,456","12","3,44e-9","Có 10 ô (50.0%) có Expected count < 5"]]]},{"n":171,"c":4,"q":"Trong bảng chéo giữa Nghề nghiệp và Trình độ học vấn, nhóm CBCC (Cán bộ công chức) có 93,2% đạt trình độ 'Đại học trở lên', trong khi nhóm Công nhân chỉ có 22,2%. Nhận định nào sau đây là giải thích phù hợp nhất với kết quả kiểm định Chi-square χ² (p < 0,001)?","o":["Có sự phân hóa trình độ học vấn rõ nét theo đặc thù nghề nghiệp: công việc CBCC đòi hỏi tiêu chuẩn tuyển dụng bằng cấp cao hơn so với lao động công nhân trực tiếp.","Nghề nghiệp và trình độ học vấn không có mối liên quan nào trong thực tế.","Nghề nghiệp quyết định hoàn toàn việc một người có đi học đại học hay không.","Không có sự phân hóa trình độ học vấn rõ nét theo đặc thù nghề nghiệp: công việc CBCC đòi hỏi tiêu chuẩn tuyển dụng bằng cấp cao hơn so với lao động công nhân trực tiếp."],"a":0},{"n":172,"c":4,"q":"Cho bảng chéo kết quả giữa biến Giới tính (Nam/Nữ) và Quyết định mua (Có/Không). Biết tổng số quan sát là 100, trong đó có 40 Nam và 60 Nữ; tổng số người chọn \"Có\" là 50. Tần số kỳ vọng (Expected count) của ô (Nam, Có) bằng bao nhiêu?","o":["20","10","30","25"],"a":3},{"n":173,"c":4,"q":"Cho kết quả kiểm định tính độc lập Chi-square giữa Khu vực địa lý và Loại hình sản phẩm ưa thích: giá trị (χ² = 12,5), (p = 0,014). Ở mức ý nghĩa alpha 5%, phát biểu nào sau đây đúng?","o":["Khu vực địa lý và loại hình sản phẩm ưa thích độc lập hoàn toàn với nhau.","Có mối liên quan có ý nghĩa thống kê giữa khu vực địa lý và loại hình sản phẩm ưa thích.","Không có mối liên quan có ý nghĩa thống kê giữa khu vực địa lý và loại hình sản phẩm ưa thích.","Kết quả không có ý nghĩa thống kê vì giá trị (χ²) quá nhỏ."],"a":1},{"n":174,"c":4,"q":"Một khảo sát đo lường mức độ lo lắng của khách hàng trước và sau khi sử dụng dịch vụ mới (biến Danhgia_truoc và Danhgia_sau đo theo thang đo Likert 5 bậc). Do biến là thang đo thứ bậc và phân bố hiệu số không tuân theo phân phối chuẩn, phương pháp kiểm định phù hợp nhất là:","o":["Independent Samples T-Test.","Paired Samples T-Test với kiểm định Student's t.","Phân tích phương sai One-Way ANOVA.","Kiểm định phi tham số Wilcoxon Signed-Rank Test trong Paired Samples"],"a":3},{"n":175,"c":4,"q":"Bảng kết quả Contingency Tables hiển thị giá trị tần số quan sát (Observed) của ô (Công nhân, Nữ) là 5, trong khi tần số kỳ vọng (Expected) là 6,12. Giá trị chênh lệch này cho thấy điều gì?","o":["Số lượng Nữ làm Công nhân thực tế ít hơn so với kỳ vọng nếu hai biến độc lập.","Biến giới tính và biến Nghề nghiệp phụ thuộc hoàn toàn vào nhau.","Dữ liệu tại ô này bị nhập sai sót trong quá trình khảo sát.","Tần số kỳ vọng nhỏ hơn 5 nên kiểm định Chi-square bị vô hiệu."],"a":0},{"n":176,"c":4,"q":"Khi chạy kiểm định giả thuyết một phía với giả thuyết đối H1: μ < 4, kết quả phần mềm Jamovi trả về giá trị kiểm định t = -3,36 và p < 0,001. Mẫu viết báo cáo nào sau đây là phù hợp nhất?","o":["Điểm trung bình lớn hơn 4 có ý nghĩa thống kê ở mức ý nghĩa 0,01.","Điểm trung bình nhỏ hơn 4 có ý nghĩa thống kê ở mức ý nghĩa 0,01.","Điểm trung bình bằng 4 có ý nghĩa thống kê ở mức ý nghĩa 0,01.","Chưa có bằng chứng cho thấy điểm trung bình lớn hơn 4 ở mức ý nghĩa 0,01."],"a":1},{"n":177,"c":5,"q":"Khi cần đo lường cả cường độ lẫn chiều hướng biến thiên tuyến tính giữa hai biến định lượng có phân phối gần chuẩn, chỉ số nào sau đây được lựa chọn?","o":["Hệ số tương quan Pearson","Hệ số tương quan Spearman","Hệ số tương quan Kendall's Tau","Hệ số Cronbach's Alpha."],"a":0},{"n":178,"c":5,"q":"Khẳng định nào sau đây là đúng về bản chất của phân tích tương quan?","o":["Phân tích tương quan chứng minh mối quan hệ nhân quả một chiều giữa hai biến.","Vai trò của hai biến trong phân tích tương quan là bình đẳng, tương quan chỉ phản ánh xu hướng cùng biến thiên chứ không khẳng định quan hệ nhân quả.","Biến phụ thuộc phải có vai trò lớn hơn biến độc lập trong tương quan.","Tương quan bằng 0 chứng minh hai biến hoàn toàn không có mối quan hệ phi tuyến nào."],"a":1},{"n":179,"c":5,"q":"Hệ số tương quan Spearman là công cụ tối ưu để đánh giá mối quan hệ giữa hai biến trong điều kiện nào dưới đây?","o":["Dữ liệu là các biến thứ bậc hoặc không thỏa mãn giả định phân phối chuẩn.","Dữ liệu định lượng có phân phối chuẩn hoàn hảo.","Dữ liệu chỉ gồm các biến định danh.","Mô hình có hiện tượng đa cộng tuyến nghiêm trọng."],"a":0},{"n":180,"c":5,"q":"Trong đánh giá độ tin cậy thang đo bằng hệ số Cronbach's Alpha, ngưỡng giá trị tối thiểu thường được chấp nhận đối với một thang đo đạt độ tin cậy trong nghiên cứu khoa học xã hội và kinh tế là bao nhiêu?","o":["Alpha >= 0,3","Alpha >= 0,5","Alpha >= 0,6","Alpha >= 0,95"],"a":2},{"n":181,"c":5,"q":"Chỉ số Item-rest correlation trong bảng phân tích độ tin cậy thang đo của Jamovi tương ứng với khái niệm nào trong lý thuyết thống kê?","o":["Hệ số tải nhân tố","Hệ số tương quan biến – tổng","Hệ số phóng đại phương sai","Hệ số xác định hiệu chỉnh"],"a":1},{"n":182,"c":5,"q":"Trong phân tích nhân tố khám phá (EFA), tiêu chuẩn Kaiser quy định chỉ giữ lại những nhân tố có giá trị Eigenvalue thỏa mãn điều kiện nào?","o":["Eigenvalue < 0,5","Eigenvalue = 0","Eigenvalue > 1","Eigenvalue > 50%"],"a":2},{"n":183,"c":5,"q":"Hệ số tương quan tuyến tính Pearson (r) nhận giá trị trong đoạn nào sau đây?","o":["[0; 100]","[0; +1]","(-∞; +∞)","[-1; +1]"],"a":3},{"n":184,"c":5,"q":"Để mở cửa sổ phân tích ma trận tương quan trong Jamovi cần thực hiện là:","o":["Analyses > Regression > Correlation Matrix.","Analyses > Exploration > Descriptives.","Analyses > Factor > Principal Component Analysis.","Data > Transform > Correlation."],"a":0},{"n":185,"c":5,"q":"Để đo lường mối quan hệ tương quan giữa hai biến mà trong đó dữ liệu ở dạng thứ bậc (Ordinal) hoặc không đáp ứng giả định phân phối chuẩn, hệ số tương quan nào thường được sử dụng?","o":["Pearson's r","Spearman's rho (hoặc Kendall's tau)","Cronbach's alpha","Durbin-Watson"],"a":1},{"n":186,"c":5,"q":"Để đo lường mối quan hệ tương quan giữa hai biến mà trong đó dữ liệu ở dạng thứ bậc không đáp ứng giả định phân phối chuẩn, hệ số tương quan nào thường được sử dụng?","o":["Spearman's rho (hoặc Kendall's tau)","Pearson's r","Durbin-Watson","Cronbach's Alpha"],"a":0},{"n":187,"c":5,"q":"Cú pháp để thực hiện phân tích hồi quy tuyến tính (Linear Regression) trong Jamovi là:","o":["Analyses > Factor > Linear Regression","Analyses > ANOVA > Linear Regression","Edit > Regression > Linear Models","Analyses > Regression > Linear Regression"],"a":3},{"n":188,"c":5,"q":"Trong mô hình hồi quy tuyến tính, hệ số xác định R² thể hiện điều gì?","o":["Mức độ tự tương quan giữa các phần dư.","Tỷ lệ phần trăm sự biến thiên của biến phụ thuộc được giải thích bởi các biến độc lập trong mô hình.","Mức độ đa cộng tuyến của các biến độc lập.","Tỷ lệ phần trăm sự biến thiên của biến độc lập được giải thích bởi các biến phụ thuộc trong mô hình."],"a":1},{"n":189,"c":5,"q":"Chỉ số nào trong bảng kiểm định khuyết tật mô hình hồi quy của Jamovi được sử dụng để phát hiện hiện tượng đa cộng tuyến giữa các biến độc lập?","o":["Shapiro-Wilk W.","Durbin-Watson statistic","Hệ số phóng đại phương sai VIF.","Breusch-Pagan statistic."],"a":2},{"n":190,"c":5,"q":"Để thực hiện Phân tích nhân tố khám phá theo phương pháp phân tích thành phần chính (PCA) trong Jamovi, thực hiện:","o":["Analyses > Factor > Principal Component Analysis.","Analyses > Regression > Principal Component Analysis.","Analyses > ANOVA > Principal Component Analysis.","Data > Compute > Principal Component Analysis."],"a":0},{"n":191,"c":5,"q":"Để đo lường mối quan hệ tương quan giữa hai biến mà trong đó dữ liệu ở dạng thứ bậc (Ordinal) hoặc không đáp ứng giả định phân phối chuẩn, hệ số tương quan nào thường được sử dụng?","o":["Pearson's r","Spearman's rho (hoặc Kendall's tau)","Cronbach's alpha","Durbin-Watson"],"a":1},{"n":192,"c":5,"q":"Theo lý thuyết hồi quy tuyến tính OLS, hiện tượng tự tương quan của phần dư thường xảy ra đối với loại cấu trúc dữ liệu nào và được kiểm định bằng công cụ nào?","o":["Dữ liệu chuỗi thời gian: sử dụng kiểm định Durbin-Watson.","Dữ liệu cắt ngang: sử dụng kiểm định Shapiro-Wilk.","Dữ liệu hỗn hợp: sử dụng hệ số phóng đại phương sai VIF.","Dữ liệu định tính: sử dụng kiểm định Bartlett."],"a":0},{"n":193,"c":5,"q":"Bản chất của phép xoay nhân tố Varimax được sử dụng phổ biến trong phân tích nhân tố khám phá (EFA) là gì?","o":["Là phép xoay vuông góc nhằm tối đa hóa sự khác biệt giữa các nhân tố để dễ giải thích.","Là phép xoay chéo thừa nhận các nhân tố trích xuất có mối tương quan mạnh với nhau.","Là phép toán loại bỏ các biến có hệ số tải nhân tố nhỏ hơn 0,5.","Là phép kiểm định tính phân phối chuẩn của các biến quan sát."],"a":0},{"n":194,"c":5,"q":"Dựa trên dạng phương trình hồi quy tuyến tính tổng quát trong tài liệu: Y = β0 + β1X1 + β2X2 + … + βkXk + ui, ký hiệu β0 đại diện cho thành phần nào?","o":["Hệ số chặn (tung độ gốc)","Hệ số góc của biến X1","Phần dư ngẫu nhiên","Trọng số chuẩn hóa"],"a":0},{"n":195,"c":5,"q":"Từ phương trình chuẩn hóa thực hành trong tài liệu: NLCT(Y) = 0,291GC + 0,233TH + 0,299MAR + 0,270NL + 0,266QH, các số 0,291; 0,233; 0,299, 0,270, 0,266 là chỉ số nào trong Jamovi?","o":["Standardized Estimates (Hệ số góc chuẩn hóa)","Standard Error (Sai số chuẩn)","Unstandardized Estimate (Hệ số góc chưa chuẩn hóa)","Tolerance (Độ chấp nhận)"],"a":0},{"n":196,"c":5,"q":"Tại sao trong phân tích độ tin cậy thang đo, một biến quan sát có hệ số tương quan biến – tổng hiệu chỉnh nhỏ hơn 0,3 lại bị xem xét loại bỏ khỏi thang đo?","o":["Vì biến đó làm tăng giá trị trung bình của toàn bộ thang đo.","Vì biến đó có mức độ liên kết quá yếu với các biến còn lại trong cùng khái niệm đo lường, không đóng góp vào tính nhất quán nội tại của thang đo.","Vì biến đó gây ra hiện tượng tự tương quan bậc 1.","Vì biến đó có phân phối chuẩn hoàn hảo."],"a":1},{"n":197,"c":5,"q":"Khi kết quả phân tích tương quan Pearson giữa hai biến định lượng cho hệ số r = -0,65 (p < 0,001), mối quan hệ giữa hai biến này mang đặc điểm nào sau đây?","o":["Hai biến không có mối quan hệ tuyến tính nào với nhau.","Hai biến có mối tương quan nghịch (khi biến này tăng thì biến kia giảm) ở mức độ mạnh và có ý nghĩa thống kê.","Hai biến có mối tương quan thuận (cùng tăng hoặc cùng giảm) ở mức độ yếu.","Mô hình bị vi phạm giả định phân phối chuẩn do hệ số r mang dấu âm."],"a":1},{"n":198,"c":5,"q":"Trong phân tích hồi quy tuyến tính đa biến trên Jamovi, tiêu chuẩn phổ biến nào về hệ số phóng đại phương sai (VIF) cho thấy mô hình không xảy ra hiện tượng đa cộng tuyến giữa các biến độc lập?","o":["Hệ số VIF của các biến độc lập phải mang dấu âm.","Tất cả các biến độc lập đều có hệ số VIF > 10.","Tất cả các biến độc lập đều có hệ số VIF < 2 (hoặc nhỏ hơn 5 theo ngưỡng rộng).","Giá trị p-value của hệ số VIF phải nhỏ hơn 0,05."],"a":2},{"n":199,"c":5,"q":"Điểm khác biệt cơ bản về mục đích sử dụng giữa hệ số hồi quy chưa chuẩn hóa (Estimate / B) và hệ số hồi quy chuẩn hóa (Standardized Estimate / Beta) là gì?","o":["Hệ số chưa chuẩn hóa dùng để so sánh tầm quan trọng của các biến, còn hệ số chuẩn hóa dùng để dự báo giá trị thực tế.","Hệ số chưa chuẩn hóa dùng để viết phương trình dự báo theo đơn vị đo lường gốc của biến, còn hệ số chuẩn hóa dùng để so sánh mức độ tác động mạnh/yếu giữa các biến độc lập.","Hệ số chuẩn hóa luôn lớn hơn hệ số chưa chuẩn hóa.","Hệ số chưa chuẩn hóa không có giá trị p-value đi kèm."],"a":1},{"n":200,"c":5,"q":"Cho kết quả ma trận tương quan giữa biến y và biến x3: hệ số Pearson's r = 0,630 (p < 0,001). Nhận định nào sau đây là chính xác?","o":["Biến x3 tương quan nghịch lên biến y với mức độ yếu","Biến x3 và biến y có mối tương quan thuận ở mức mạnh và có ý nghĩa thống kê (p < 0,001)","Biến x3 gây ra 63% sự thay đổi của biến y","Giữa x3 và y có hiện tượng đa cộng tuyến nghiêm trọng"],"a":1},{"n":201,"c":5,"q":"Để so sánh mức độ tác động tương đối (mức độ ảnh hưởng mạnh/yếu) giữa các biến độc lập có đơn vị đo lường khác nhau đến biến phụ thuộc trong cùng một mô hình hồi quy, nhà nghiên cứu cần dựa vào chỉ số nào?","o":["Hệ số hồi quy chưa chuẩn hóa (B).","Sai số chuẩn (SE).","Trị số t.","Hệ số hồi quy chuẩn hóa (Standardized Estimate/Beta)"],"a":3},{"n":202,"c":5,"q":"Quan sát bảng kiểm định tự tương quan Durbin-Watson sau, kết luận nào sau đây là chuẩn xác nhất?","o":["Phần dư có hiện tượng tự tương quan bậc 1 thuận rất mạnh.","Mô hình không vi phạm hiện tượng tự tương quan bậc 1 vì p = 0,484 > 0,05.","Mô hình vi phạm hiện tượng tự tương quan bậc 1 vì p = 0,484 > 0,05.","Sai số không có tính độc lập."],"a":1,"t":[[["Kiểm định","Autocorrelation","DW Statistic","p"],["Durbin–Watson Test","0.023","1.904","0.484"]]]},{"n":203,"c":5,"q":"Trong phân tích EFA, khái niệm Giá trị hội tụ (Convergent validity) được thể hiện như thế nào trên ma trận xoay nhân tố?","o":["Các biến quan sát đo lường cùng một khái niệm có hệ số tải đủ lớn và gom về chung một nhân tố.","Mỗi biến quan sát đều tải đều lên tất cả các cột.","Các biến quan sát đo lường cùng một khái niệm có hệ số tải đủ nhỏ và gom về chung một nhân tố..","Hệ số tải của tất cả các biến đều nhỏ hơn 0,3."],"a":0},{"n":204,"c":5,"q":"Trong kết quả ma trận tương quan giữa biến y và biến x3: hệ số Pearson's r = 0,680 (p < 0,001). Nhận định nào sau đây là chính xác?","o":["Biến x3 và biến y có mối tương quan thuận ở mức trung bình và có ý nghĩa thống kê.","Biến x3 gây ra 53% sự thay đổi của biến y.","Biến x3 và biến y có mối tương quan thuận ở mức mạnh và có ý nghĩa thống kê.","Giữa x3 và y có hiện tượng đa cộng tuyến nghiêm trọng."],"a":2},{"n":205,"c":5,"q":"Trong phân tích EFA, kiểm định Bartlett's Test of Sphericity có ý nghĩa thống kê (p < 0,05) chứng tỏ điều gì?","o":["Ma trận tương quan giữa các biến quan sát là một ma trận đơn vị.","Các biến quan sát trong tổng thể có tương quan với nhau và việc áp dụng phân tích nhân tố EFA là phù hợp.","Phương sai trích không đủ điều kiện.","Các biến quan sát trong tổng thể có tương quan với nhau và việc áp dụng phân tích nhân tố EFA là không phù hợp."],"a":1},{"n":206,"c":5,"q":"Trong phân tích EFA, khái niệm Giá trị phân biệt (Discriminant validity) giữa các nhân tố có ý nghĩa là gì?","o":["Các nhóm biến đo lường các khái niệm lý thuyết khác nhau sẽ phân tách thành các nhân tố riêng biệt, không bị trộn lẫn hoặc tải chéo phức tạp giữa các cột.","Tất cả các biến quan sát đều có hệ số tải bằng nhau.","Mỗi nhân tố chỉ được chứa đúng 1 biến quan sát duy nhất.","Các nhóm biến đo lường các khái niệm lý thuyết giống nhau sẽ được đưa vào các nhân tố chung trộn lẫn hoặc tải chéo phức tạp giữa các cột."],"a":0},{"n":207,"c":5,"q":"Trong phân tích hồi quy, việc kiểm tra giả định phân phối chuẩn của phần dư bằng biểu đồ Q-Q Plot dựa trên nguyên lý nào?","o":["Đánh giá khoảng cách giữa giá trị lớn nhất và nhỏ nhất của biến phụ thuộc Y.","Xem xét các điểm quan sát phần dư có phân bố sát dọc theo đường chéo kỳ vọng hay không.","Kiểm tra xem hệ số góc của các biến độc lập có đồng thời bằng 0 hay không.","Đo lường mức độ tương quan giữa phần dư và giá trị tuyệt đối của nó."],"a":1},{"n":208,"c":5,"q":"Theo lý thuyết hồi quy tuyến tính OLS, hiện tượng tự tương quan của phần dư thường xảy ra đối với loại cấu trúc dữ liệu nào và được kiểm định bằng công cụ nào?","o":["Dữ liệu chuỗi thời gian: sử dụng kiểm định Durbin-Watson.","Dữ liệu cắt ngang: sử dụng kiểm định Shapiro-Wilk.","Dữ liệu hỗn hợp: sử dụng hệ số phóng đại phương sai VIF.","Dữ liệu định tính: sử dụng kiểm định Bartlett."],"a":0},{"n":209,"c":5,"q":"Trong cửa sổ Principal Component Analysis (PCA), để ma trận xoay Component Loadings không hiển thị các hệ số tải < 0,5 và sắp xếp các biến quan sát theo thứ tự độ lớn của hệ số tải từ cao xuống thấp, người nghiên cứu cần cấu hình mục Factor Loadings như thế nào?","o":["Gõ 0,5 vào ô Hide loadings below và tích chọn ô Component Loadings.","Gõ 0,05 vào ô Hide loadings below và bỏ chọn Sort loadings.","Gõ 0,5 vào ô Hide loadings below và tích chọn ô Sort loadings by size.","Chọn Fixed number of components = 3"],"a":2},{"n":210,"c":5,"q":"Chỉ số Adjusted R2 (R2 hiệu chỉnh) trong bảng Model Fit Measures có ưu điểm gì vượt trội hơn so với chỉ số R2 thông thường?","o":["Adjusted R2 hạn chế việc tăng giả tạo khi đưa thêm biến không đóng góp giải thích phù hợp vào mô hình.","Adjusted R2 luôn có giá trị lớn hơn R2 thông thường trong mọi điều kiện.","Adjusted R2 hạn chế việc tăng giả tạo khi đưa thêm biến có đóng góp giải thích phù hợp vào mô hình.","Adjusted R2 là căn cứ duy nhất để kết luận mô hình không có đa cộng tuyến."],"a":0},{"n":211,"c":5,"q":"Phương trình hồi quy chuẩn hóa dạng thực hành viết trên Jamovi có đặc điểm cấu trúc khác biệt nào so với phương trình tổng quát?","o":["Các hệ số hồi quy βi được thay bằng hệ số tương quan biến - tổng.","Bắt buộc phải có đầy đủ thành phần phần dư.","Không xuất hiện hệ số chặn tự do và phần dư.","Các giá trị biến số được thay bằng giá trị nghịch đảo của chúng."],"a":2},{"n":212,"c":5,"q":"Kết quả phân tích hồi quy tuyến tính cho giá trị R2 = 0,609 và Adjusted R2 = 0,596. Các yếu tố nằm ngoài mô hình nghiên cứu và sai số ngẫu nhiên giải thích được bao nhiêu phần trăm sự biến thiên của biến phụ thuộc?","o":["59,6%.","60,9%.","40,4%.","39,1%."],"a":2},{"n":213,"c":5,"q":"Nhóm nghiên cứu tiến hành đo lường mối tương quan giữa biến 'Giá cả' (GC) và 'Năng lực cạnh tranh' (NLCT). Kết quả Jamovi cho ra hệ số Pearson r = -0,403 với p < 0,001. Hãy lựa chọn kết luận đúng nhất.","o":["GC và NLCT có mối tương quan nghịch ở mức độ trung bình, có ý nghĩa thống kê.","GC và NLCT có mối tương quan thuận ở mức độ mạnh, không có ý nghĩa thống kê.","GC và NLCT có mối tương quan thuận ở mức độ trung bình, có ý nghĩa thống kê.","GC và NLCT không có mối quan hệ tương quan nào với nhau."],"a":0},{"n":214,"c":5,"q":"Để chạy ma trận tương quan tuyến tính cho các biến định lượng có phân phối chuẩn, đồng thời hiển thị mức ý nghĩa thống kê và đánh dấu sao các hệ số tương quan có ý nghĩa (*p < 0,05, **p < 0,01, ***p < 0,001), người dùng cần tích chọn các mục nào?","o":["Correlation Coefficients: Spearman; Additional Options: Confidence intervals.","Correlation Coefficients: Pearson; Additional Options: Report significance và Flag significant correlations.","Correlation Coefficients: Kendall's tau-b; Hypothesis: Correlated positively.","Chỉ đưa biến vào ô Variables mà không cần tích chọn gì thêm."],"a":1},{"n":215,"c":5,"q":"Trong cửa sổ Linear Regression, để Jamovi tạo thêm 2 cột biến mới trên bảng dữ liệu Data đại diện cho giá trị dự đoán của mô hình và giá trị phần dư phục vụ cho việc kiểm tra khuyết tật phương sai thay đổi, người dùng mở mục Save và tích chọn 2 mục nào?","o":["Cook's distance và Mahalanobis distance","Predicted values và Residuals","Model Fit và ANOVA test","Standardized estimate và Confidence interval"],"a":1},{"n":216,"c":5,"q":"Một nghiên cứu thực hiện phân tích nhân tố khám phá (EFA) và thu được kết quả: KMO = 0,836; Bartlett’s Test có p = 0,000; tổng phương sai trích = 67,3%. Ma trận xoay Varimax có hệ số tải nhân tố như sau:\nNhân tố nào cần được xem xét loại bỏ để đảm bảo tính hội tụ và tính phân biệt?","o":["Nhân tố A1.","Nhân tố A2.","Nhân tố B1.","Nhân tố B2."],"a":1,"t":[[["Biến quan sát","Nhân tố 1","Nhân tố 2"],["A1","0,812",""],["A2","0,541","0,514"],["B1","","0,803"],["B2","0,204","0,756"]]]},{"n":217,"c":5,"q":"Một nhà nghiên cứu chạy kiểm định mối tương quan giữa giá trị tuyệt đối của phần dư (Absphandu) với các biến độc lập (x1, x2, x3, x4, x5) để kiểm tra giả định phương sai sai số không đổi. Điều kiện để mô hình không vi phạm khuyết tật phương sai thay đổi là:","o":["Tất cả các hệ số tương quan giữa Absphandu và các biến độc lập đều phải có p >= 0,05 (không có mối tương quan có ý nghĩa thống kê).","Tất cả các hệ số tương quan phải có p < 0,001.","Hệ số tương quan phải bằng +1.","Tất cả các hệ số tương quan phải mang dấu âm."],"a":0},{"n":218,"c":5,"q":"Một khảo sát mô hình các nhân tố ảnh hưởng đến Năng lực cạnh tranh (NLCT) gồm 3 biến độc lập: Giá cả (GC), Quan hệ (QH), Thương hiệu (TH). Phương trình hồi quy chuẩn hóa thu được là: NLCT = 0,35*GC + 0,22*QH + 0,41*TH. Nếu đơn vị muốn ưu tiên nguồn lực để nâng cao hiệu quả công tác nhanh nhất và mạnh nhất, khuyến nghị chính sách ưu tiên số 1 cần tập trung vào nhân tố nào?","o":["Giá cả (GC)","Quan hệ (QH)","Thương hiệu (TH)","Phân bổ đều nguồn lực cho cả 3 nhân tố"],"a":2},{"n":219,"c":5,"q":"Phân tích ma trận tương quan Pearson, mối tương quan giữa biến độc lập Giá cả (GC) và biến độc lập Thương hiệu (TH) có hệ số r = 0,136 với p = 0,097. Hãy phân tích tính chất của mối quan hệ này ở mức ý nghĩa 5%.","o":["Ở mức ý nghĩa 5%, hệ số tương quan giữa GC và TH không có ý nghĩa thống kê (p > 0,05).","GC và TH có mối tương quan thuận rất mạnh và có ý nghĩa thống kê cao.","GC và TH có mối tương quan nghịch rõ rệt vì p-value gần bằng 0,10.","Kết quả này chứng tỏ hai biến GC và TH chắc chắn sẽ gây ra đa cộng tuyến nghiêm trọng."],"a":0},{"n":220,"c":5,"q":"Giả sử một mô hình hồi quy có hệ số xác định R2 = 0,609, kiểm định F có giá trị p = 0,120. Hãy đưa ra phân tích tổng hợp về mô hình này.","o":["Mô hình chắc chắn không xảy ra hiện tượng đa cộng tuyến và tự tương quan phần dư.","Mô hình hồi quy hoàn toàn phù hợp và tất cả các biến độc lập đều có tác động mạnh đến Y.","Mặc dù R2 bằng 60,9% nhưng mô hình hồi quy chưa có ý nghĩa thống kê tổng thể do p > 0,05.","Người nghiên cứu cần tăng thêm số lượng biến độc lập để giá trị p của ANOVA giảm xuống."],"a":2},{"n":221,"c":5,"q":"Trong cùng một mô hình hồi quy, hai biến độc lập Giá cả (GC) và Marketing (MAR) cùng giải thích một biến phụ thuộc và được ước lượng trên cùng bộ dữ liệu. Kết quả thu được:\n- Giá cả (GC): Estimate = 0,144; Stand. Estimate = 0,291, p = 0,033.\n- Marketing (MAR): Estimate = 0,365; Stand. Estimate = 0,599, p = 0,025.\nNhận định phân tích nào sau đây là chính xác khi so sánh mức độ tác động tương đối của hai biến độc lập?","o":["Khi so sánh mức độ tác động mạnh/yếu giữa các biến độc lập khác đơn vị đo, bắt buộc phải căn cứ vào hệ số chuẩn hóa (Stand. Estimate); theo đó MAR tác động mạnh hơn GC (0,599 > 0,291).","Biến MAR tác động yếu hơn biến GC vì hệ số chưa chuẩn hóa 0,165 lớn hơn 0,144.","Khi so sánh mức độ tác động mạnh/yếu giữa các biến độc lập khác đơn vị đo, bắt buộc phải căn cứ vào hệ số chưa chuẩn hóa (Estimate); theo đó MAR tác động mạnh hơn GC (0,365 > 0,144).","Hai biến này có mức độ tác động hoàn toàn bằng nhau do đều có giá trị p < 0,001."],"a":0},{"n":222,"c":5,"q":"Để thu thập đầy đủ các chỉ tiêu phục vụ đánh giá độ tin cậy thang đo bằng Cronbach’s Alpha trong Jamovi, người dùng cần tích chọn những mục nào?","o":["Scale Statistics: tích McDonald's w; Item Statistics: tích Mean.","Scale Statistics: tích Cronbach's a; Item Statistics: tích Cronbach's a (if item is dropped) và Item-rest correlation.","Item Statistics: chỉ tích Standard deviation.","Additional Options: chỉ tích Correlation heatmap."],"a":1},{"n":223,"c":5,"q":"Khi thực hiện phân tích hồi quy tuyến tính đa biến trên Jamovi, thao tác chuẩn để đưa biến phụ thuộc định lượng liên tục vào tính toán là gì?","o":["Đưa biến đó vào ô Dependent Variable.","Đưa biến đó vào ô Covariates.","Đưa biến đó vào ô Factors.","Đưa biến đó vào ô Variables trong ma trận tương quan."],"a":0},{"n":224,"c":5,"q":"Một nhà nghiên cứu đưa một biến độc lập định tính (như Giới tính: Nam/Nữ) vào mô hình hồi quy tuyến tính trên phần mềm Jamovi, biến này phải được đưa vào ô nào?","o":["Covariates.","Factors.","Dependent Variable.","Items."],"a":1},{"n":225,"c":5,"q":"Kết quả phân tích hồi quy tuyến tính cho giá trị R2 = 0,609 và Adjusted R2 = 0,596. Hãy xác định tỷ lệ phần trăm sự biến thiên của biến phụ thuộc được giải thích bởi các biến độc lập trong mô hình?","o":["59,6%.","60,9%.","40,4%.","39,1%."],"a":0},{"n":226,"c":5,"q":"Phân tích hồi quy cho bảng Collinearity Statistics có hệ số VIF lớn nhất của các biến độc lập là 1,34. Nhận định nào sau đây về hiện tượng đa cộng tuyến là đúng?","o":["Mô hình xảy ra hiện tượng đa cộng tuyến nghiêm trọng vì VIF khác 1.","Mô hình không xảy ra hiện tượng đa cộng tuyến vì tất cả hệ số VIF đều nhỏ hơn 2.","Giả định độc lập của sai số ngẫu nhiên bị vi phạm trầm trọng.","Cần phải loại bỏ biến có hệ số VIF bằng 1,34 ra khỏi mô hình."],"a":1},{"n":227,"c":5,"q":"Khi xem xét ma trận tương quan, biến độc lập Marketing (MAR) và biến độc lập Năng lực  (NL) có hệ số r = 0,487 với p < 0,001. Hãy phân tích tác động tiềm ẩn của mối quan hệ này đến mô hình hồi quy OLS tiếp theo.","o":["Hai biến có tương quan thuận mức trung bình, có ý nghĩa thống kê; cần kiểm tra VIF xem có nguy cơ đa cộng tuyến không.","Mối tương quan này chứng tỏ biến MAR và NL hoàn toàn độc lập độc lập với nhau.","Chắc chắn mô hình hồi quy sẽ bị vi phạm giả định phân phối chuẩn do p < 0,001.","Kết quả này cho biết biến MAR giải thích được 48,7% sự biến thiên của biến phụ thuộc NLCT (Năng lực cạnh tranh)."],"a":0},{"n":228,"c":5,"q":"Phân tích ma trận tương quan giữa phần dư và các biến độc lập, tại dòng biến độc lập Năng lực  (NL), hệ số tương quan Spearman với Absphandu là -0,020 (p = 0,803). Điều này cho thấy thông tin gì?","o":["Cần loại bỏ biến NL ra khỏi mô hình hồi quy vì hệ số tương quan có giá trị âm.","Phương sai của phần dư thay đổi nghiêm trọng tại các giá trị của biến độc lập NL.","Biến NL giải thích được 80,3% sự biến thiên của sai số ngẫu nhiên trong mô hình OLS.","Biến NL không có mối tương quan với trị tuyệt đối phần dư, củng cố giả định phương sai phần dư không đổi."],"a":3},{"n":229,"c":5,"q":"Giả sử khi chạy EFA cho các biến độc lập, biến quan sát Quản trị thông tin (QTTT4) có hệ số tải nhân tố lớn nhất là 0,772 tại cột nhân tố 3, đồng thời có hệ số tải là 0,385 tại cột nhân tố 1 (ở chế độ hiển thị toàn bộ loadings). Hãy phân tích chất lượng của biến này.","o":["Biến QTTT4 thuộc về cả hai nhân tố 1 và 3 nên cần tính trung bình cộng hệ số tải.","Biến QTTT4 bị hiện tượng tải kép nghiêm trọng và buộc phải loại bỏ ngay lập tức khỏi EFA.","Biến QTTT4 đạt giá trị hội tụ tốt vào nhân tố 3 (0,772 >= 0,5) và đạt giá trị phân biệt chấp nhận được do độ chênh lệch trọng số tải lớn hơn 0,3.","Biến QTTT4 hoàn toàn không có đóng góp gì vào tổng phương sai trích lũy của mô hình."],"a":2},{"n":230,"c":5,"q":"Trong phân tích hồi quy tuyến tính, nếu kết quả kiểm định tự tương quan Durbin-Watson cho giá trị p = 0,482 (> 0,05), người phân tích cần xử lý tình huống này thế nào?","o":["Chấp nhận giả định các phần dư độc lập với nhau, mô hình đạt yêu cầu về nội dung này.","Kết luận mô hình bị vi phạm giả định độc lập và phải loại bỏ toàn bộ biến độc lập.","Thực hiện lại phép xoay nhân tố Varimax để tính lại giá trị p.","Bắt buộc phải chuyển sang mô hình hồi quy phi tuyến tính."],"a":0},{"n":231,"c":5,"q":"Trong phân tích nhân tố khám phá, tiêu chuẩn phổ biến để đánh giá mức độ thích hợp của cỡ mẫu thông qua hệ số KMO (Kaiser-Meyer-Olkin) và số lượng nhân tố được giữ lại theo tiêu chuẩn Kaiser là gì?","o":["KMO < 0,5 và Eigenvalue < 1.","0,5 ≤ KMO ≤ 1 và các nhân tố có Eigenvalue > 1.","KMO > 1 và Eigenvalue = 0.","KMO = 0,05 và tổng phương sai trích nhỏ hơn 30%."],"a":1},{"n":232,"c":5,"q":"Khi thiết lập các tùy chọn phân tích hồi quy tuyến tính trên Jamovi nhằm mục đích trích xuất dữ liệu phục vụ kiểm định giả định phân phối chuẩn bằng phương pháp Shapiro-Wilk, người học cần tích chọn mục nào?","o":["Tích chọn mục Varimax trong tab Rotation","Tích chọn mục Residuals trong tab Save","Tích chọn mục KMO trong tab Assumption Checks","Tích chọn mục Item-rest correlation trong tab Item Statistics"],"a":1},{"n":233,"c":5,"q":"Cho ma trận tương quan Pearson giữa hai biến X và Y có giá trị r = 0,822, mức ý nghĩa p < 0,001. Theo phân loại của Deborah J. Rumsey, mối quan hệ này thuộc loại nào?","o":["Tương quan thuận, mức độ mạnh","Tương quan thuận, mức độ trung bình","Tương quan nghịch, mức độ mạnh","Tương quan thuận, mức độ rất mạnh"],"a":3},{"n":234,"c":5,"q":"Cho phương trình hồi quy chuẩn hóa: Y = 0,291GC + 0,233TH + 0,299MAR + 0,270NL + 0,266QH; trong đó GC là giá cả, TH là thương hiệu, MAR là Marketing, NL là năng lực, QH là quan hệ. Dựa vào các hệ số hồi quy chuẩn hóa này, biến độc lập nào có mức độ tác động yếu nhất đến Y?","o":["GC","TH","MAR","NL"],"a":1},{"n":235,"c":5,"q":"Kết quả ma trận tương quan giữa trị tuyệt đối phần dư (Absphandu) với biến độc lập Giá cả (GC) cho hệ số tương quan Spearman's rho = -0,105 với p = 0,202. Kết luận nào sau đây đúng về giả định hồi quy?","o":["Giả định phương sai của phần dư không đổi không bị vi phạm vì p = 0,202 > 0,05.","Giả định phương sai phần dư không đổi bị vi phạm do hệ số tương quan âm.","Biến GC xảy ra hiện tượng đa cộng tuyến với phần dư ngẫu nhiên.","Mô hình bị vi phạm giả định độc lập của sai số ngẫu nhiên."],"a":0},{"n":236,"c":5,"q":"Giả sử khi chạy EFA cho thang đo độc lập, biến quan sát QTTT4 (Quản trị thông tin 4) có hệ số tải nhân tố lớn nhất là 0,772 tại cột nhân tố 3, đồng thời có hệ số tải là 0,385 tại cột nhân tố 1 (ở chế độ hiển thị toàn bộ loadings). Nhận định nào sau đây đánh giá đúng chất lượng của biến này?","o":["Biến QTTT4 không đạt giá trị hội tụ tốt vào nhân tố 3 (0,772 >= 0,5) và đạt giá trị phân biệt chấp nhận được do độ chênh lệch hệ số tải lớn hơn 0,3.","Biến QTTT4 bị hiện tượng tải chéo nghiêm trọng và buộc phải loại bỏ ngay lập tức khỏi EFA.","Biến QTTT4 đạt giá trị hội tụ tốt vào nhân tố 3 (0,772 >= 0,5) và đạt giá trị phân biệt chấp nhận được do độ chênh lệch hệ số tải lớn hơn 0,3.","Biến QTTT4 hoàn toàn không có đóng góp gì vào tổng phương sai trích lũy của mô hình."],"a":2},{"n":237,"c":5,"q":"Một mô hình hồi quy có hệ số xác định Adjusted R2 = 0,596. Người nghiên cứu bổ sung thêm 3 biến độc lập mới vào mô hình, Adjusted R2 giảm xuống 0,585. Phân tích hiện tượng này.","o":["Hệ số chặn β0 của mô hình hồi quy mới chắc chắn sẽ chuyển sang giá trị âm.","Việc bổ sung 3 biến mới là hiệu quả vì các biến này có ý nghĩa đóng góp thực tế cho mô hình, làm giảm Adjusted R2.","Mô hình mới đã khắc phục triệt để hiện tượng đa cộng tuyến giữa các biến độc lập cũ.","Việc bổ sung 3 biến mới là không hiệu quả vì các biến này không có ý nghĩa đóng góp thực tế cho mô hình, làm giảm Adjusted R2."],"a":3},{"n":238,"c":5,"q":"Nếu một mô hình hồi quy tuyến tính đa biến có hệ số Durbin-Watson statistic bằng 1,90 với giá trị p = 0,482. Dựa trên lý thuyết thống kê, giá trị statistic gần bằng 2 cho thấy điều gì?","o":["Biểu thị các phần dư ngẫu nhiên gần như không có hiện tượng tự tương quan.","Biểu thị mô hình có hiện tượng tự tương quan thuận vô cùng mạnh mẽ.","Biểu thị phương sai của phần dư thay đổi liên tục theo quy luật hàm số mũ.","Biểu thị hệ số xác định R2 của mô hình đạt trạng thái tối ưu tuyệt đối."],"a":0},{"n":239,"c":5,"q":"Khi thực hiện phân tích hồi quy tuyến tính đa biến trên Jamovi, thao tác chuẩn để đưa biến phụ thuộc định lượng liên tục vào tính toán là gì?","o":["Đưa biến đó vào ô Dependent Variable","Đưa biến đó vào ô Covariates.","Đưa biến đó vào ô Factors.","Đưa biến đó vào ô Variables trong ma trận tương quan"],"a":0},{"n":240,"c":5,"q":"Để tính toán chỉ số mức độ giải thích của mô hình hồi quy đối với sự biến thiên của biến phụ thuộc từ giá trị R2, công thức xác định phần trăm biến thiên chưa giải thích được là gì?","o":["(1 - Adjusted R2) * 100%.","R2 * 100%.","(Adjusted R2 / R2) * 100%.","(1 - R2) * 100%."],"a":3},{"n":241,"c":5,"q":"Xem bảng kết quả phân tích độ tin cậy của thang đo biến TC (Tiềm lực tài chính) dưới đây. Quyết định xử lý đối với thang đo biến trên là gì?","o":["Giữ nguyên toàn bộ 4 biến quan sát vì Cronbach's Alpha tổng thể đã lớn hơn 0,8.","Loại bỏ biến TC4 vì có hệ số tương quan biến tổng hiệu chỉnh 0,185 < 0,3 và khi loại biến này, hệ số Cronbach's Alpha của thang đo tăng lên 0,865.","Loại bỏ biến TC1 vì có hệ số tương quan biến tổng hiệu chỉnh cao nhất.","Chấp nhận biến TC4 vì có hệ số tương quan biến tổng hiệu chỉnh 0,185 < 0,3 và khi chấp nhận biến này, hệ số Cronbach's Alpha của thang đo tăng lên 0,865."],"a":1,"t":[[["Biến quan sát","Item-rest correlation","Cronbach's α if dropped"],["TC1","0,712","0,745"],["TC2","0,685","0,758"],["TC3","0,640","0,780"],["TC4","0,185","0,865"],["Thang đo TC","Alpha = 0,825",""]]]},{"n":242,"c":5,"q":"Sau khi loại bỏ các biến vi phạm và hoàn tất phân tích EFA, để tạo biến đại diện cho nhân tố Thương hiệu (TH) gồm 4 biến quan sát đạt yêu cầu (TH1, TH2, TH3, TH4), người dùng thực hiện thao tác tính trung bình cộng tại Jamovi như thế nào?","o":["Vào thanh Data > chọn Compute > Đặt tên biến là TH > Gõ công thức: SUM (TH1 + TH2 + TH3 + TH4)/4 (hoặc MEAN(TH1, TH2, TH3, TH4)).","Vào thanh Data > chọn Compute > Đặt tên biến là TH > Gõ công thức: SUM (TH1 + TH2 + TH3 + TH4)/4 (hoặc STDV(TH1, TH2, TH3, TH4)).","Vào thanh Data > chọn Compute > Đặt tên biến là TH > Gõ công thức: (TH1 + TH2 + TH3 + TH4)/4 (hoặc SUM(TH1, TH2, TH3, TH4)).","Vào thanh Data > chọn Compute > Đặt tên biến là TH > Gõ công thức: (TH1 + TH2 + TH3 + TH4)/4 (hoặc MEAN(TH1, TH2, TH3, TH4))."],"a":3},{"n":243,"c":5,"q":"Kết quả ma trận tương quan giữa trị tuyệt đối phần dư (Absphandu) với biến độc lập GC (Giá cả) cho hệ số tương quan Pearson = -0,105 với p = 0,202. Kết luận nào sau đây đúng về giả định hồi quy?","o":["Giả định phương sai của phần dư không đổi không bị vi phạm vì p = 0,202 > 0,05.","Giả định phương sai phần dư không đổi bị vi phạm do hệ số tương quan âm.","Biến GC xảy ra hiện tượng đa cộng tuyến với phần dư ngẫu nhiên.","Giả định phương sai của phần dư không đổi bị vi phạm vì p = 0,202 > 0,05."],"a":0},{"n":244,"c":5,"q":"Từ số liệu phân tích EFA thu được giá trị tổng phương sai trích (Cumulative %) tại nhân tố thứ 6 đạt 68,0% có ý nghĩa gì?","o":["Độ tin cậy Alpha của toàn bộ các cấu phần đạt mức chính xác là 68,0%.","Có 68,0% số biến quan sát bị loại bỏ trong quá trình xoay nhân tố Varimax.","6 nhân tố được giữ lại giải thích được 68,0% sự biến thiên của các biến quan sát.","Mô hình hồi quy đa biến có hệ số xác định R2 đạt giá trị tương ứng là 0,680."],"a":2},{"n":245,"c":5,"q":"Trong bảng ma trận nhân tố sau khi xoay (Component Loadings), biến quan sát CSVC3 (Cơ sở vật chất 3) có hệ số tải nhân tố (Factor Loading) tại cột nhân tố 1 là 0,820. Biến CSVC3 được đánh giá ra sao?","o":["Mức độ gắn kết/tải nhân tố vào nhân tố 1 đạt yêu cầu vì hệ số tải nhân tố lớn hơn 0,5.","Mức độ gắn kết/tải nhân tố vào nhân tố 1 không đạt yêu cầu vì hệ số tải nhân tố lớn hơn 0,5.","Biến CSVC3 bị vi phạm giá trị phân biệt do không xuất hiện ở cột khác.","Biến CSVC3 giải thích được 82,0% sự biến thiên của nhân tố phụ thuộc."],"a":0},{"n":246,"c":5,"q":"Bảng kết quả hồi quy chuẩn hóa trên Jamovi cung cấp các hệ số hồi quy chuẩn hóa: biến GC là 0,291; biến MAR là 0,299. Nếu tăng biến MAR lên 1 đơn vị chuẩn hóa (các biến khác không đổi) thì biến phụ thuộc thay đổi như thế nào?","o":["Tăng 0,299 đơn vị chuẩn hóa.","Tăng 0,291 đơn vị chuẩn hóa","Giảm 0,299 đơn vị chuẩn hóa","Tăng 0,590 đơn vị chuẩn hóa"],"a":0},{"n":247,"c":5,"q":"Trong kết quả Item Reliability Statistics của nhân tố TH (Thương hiệu), nếu cột “Cronbach's α if item dropped” của biến TH3 hiển thị giá trị là 0,788 trong khi Alpha tổng thể của thang đo là 0,809. Phân tích tác động toán học khi loại bỏ biến TH3.","o":["Biến TH3 không có mối tương quan nào với tổng hiệu chỉnh của các biến còn lại.","Loại bỏ biến TH3 sẽ làm tăng độ tin cậy tổng thể của thang đo lên mức vượt trội.","Nếu loại bỏ biến TH3, hệ số Cronbach's Alpha tổng thể của thang đo sẽ giảm xuống còn 0,788, chứng tỏ biến TH3 đóng góp tốt vào độ tin cậy chung.","Hệ số tương quan biến - tổng của biến TH3 chắc chắn nằm ngoài khoảng tiêu chuẩn."],"a":2},{"n":248,"c":5,"q":"Một thang đo gồm 4 biến quan sát (DV1, DV2, DV3, DV4) có hệ số Cronbach's Alpha tổng thể là 0,765. Kết quả chi tiết từng biến: DV1 (Item-rest = 0,620; Alpha if dropped = 0,685), DV2 (0,655; 0,668), DV3 (0,580; 0,702), DV4 (0,410; 0,782). Quyết định xử lý nào sau đây là hợp lý nhất?","o":["Loại bỏ ngay DV4 vì giá trị Item-rest correlation của nó thấp nhất.","Giữ lại cả 4 biến quan sát vì Cronbach's Alpha tổng thể đã đạt yêu cầu (0,765 > 0,6), tất cả các biến đều có tương quan biến – tổng lớn hơn 0,3 (0,410 > 0,3) và mức tăng Alpha nếu loại DV4 là không đáng kể.","Loại bỏ đồng thời DV3 và DV4 để Alpha vượt trên 0,85.","Loại bỏ DV2 vì có hệ số tương quan biến – tổng cao nhất."],"a":1},{"n":249,"c":5,"q":"Kết quả hồi quy tuyến tính đa biến đánh giá các nhân tố ảnh hưởng đến Ý định mua hàng (YĐ) theo Chất lượng (CL) và Giá cả (GC) thu được phương trình chưa chuẩn hóa: YĐ = 0,85 + 0,42*CL - 0,25*GC (cả hai biến độc lập đều có p < 0,01). Diễn giải ý nghĩa kinh tế của hệ số hồi quy Giá cả (-0,25) nào sau đây là chính xác?","o":["Khi Giá cả tăng thêm 1 đơn vị thì Ý định mua hàng tăng thêm 0,25 đơn vị.","Trong điều kiện Chất lượng không đổi, khi điểm đánh giá Giá cả (mức độ đắt đỏ) tăng thêm 1 đơn vị thì điểm Ý định mua hàng giảm trung bình 0,25 đơn vị.","Giá cả giải thích được 25% sự biến thiên của Ý định mua hàng.","Biến Giá cả không có ý nghĩa thống kê vì mang dấu âm."],"a":1},{"n":250,"c":5,"q":"Khi chạy phân tích nhân tố khám phá (EFA) cho 15 biến quan sát theo tiêu chuẩn Kaiser (giữ lại các nhân tố có Eigenvalue > 1), kết quả Jamovi trích xuất được 3 nhân tố có giá trị Eigenvalue lần lượt là: Nhân tố 1 = 4,82; Nhân tố 2 = 2,15; Nhân tố 3 = 1,34; Nhân tố 4 = 0,86. Có bao nhiêu nhân tố được giữ lại trong mô hình?","o":["1 nhân tố","2 nhân tố","3 nhân tố","4 nhân tố"],"a":2}]},Q=D.q,$=x=>document.getElementById(x),KEY='fin749',META_KEY='fin749_meta';
+
+const CH=[
+  'Những vấn đề chung',
+  'Thao tác cơ bản trên Jamovi',
+  'Thống kê mô tả',
+  'Kiểm định thống kê',
+  'Tương quan và hồi quy'
+];
+
+const NOTES={
+  158:'Lưu ý đối chiếu đề cương: Đáp án chuẩn ngân hàng câu hỏi chọn B (25). Về mặt công thức lý thuyết: Tần số kỳ vọng = (40 × 50) / 100 = 20.',
+  172:'Lưu ý đối chiếu đề cương: Đáp án chuẩn ngân hàng câu hỏi chọn D (25). Về mặt công thức lý thuyết: Tần số kỳ vọng = (40 × 50) / 100 = 20.'
+};
+
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let M={
+  stars:{},theme:'auto',shufOpt:false,autoNext:false,
+  examMins:45,examCount:50,
+  viewLayout:'single',
+  findLayout:'full',
+  mapExpanded:false,
+  revealAll:false,
+  fontScale:1
+};
+try{M=Object.assign(M,JSON.parse(localStorage.getItem(META_KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const saveMeta=()=>{try{localStorage.setItem(META_KEY,JSON.stringify(M))}catch(e){}};
+
+let toastTimer=null;
+function showToast(msg){
+  const el=$('toast');
+  el.textContent=msg;
+  el.classList.add('show');
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+}
+
+function applyTheme(){
+  if(M.theme==='dark'||M.theme==='light')document.documentElement.setAttribute('data-theme',M.theme);
+  else document.documentElement.removeAttribute('data-theme');
+  $('btn-theme').textContent=M.theme==='dark'?'☀️ Sáng':M.theme==='light'?'🌙 Tối':'🌓 Tự động';
+}
+function applyFont(){
+  const sizes=['14.5px','15.5px','17.5px'];
+  const labels=['A-','A','A+'];
+  document.documentElement.style.setProperty('--fs',sizes[M.fontScale]||sizes[1]);
+  $('btn-font').textContent='Cỡ chữ: '+(labels[M.fontScale]||'A');
+}
+applyTheme();
+applyFont();
+
+let mode='learn',list=[],i=0,pick={},optOrder={},flags={},done=false,mix=false;
+let armed=null,armTimer=null,panelOpen=null,findFilter='all',examFilter='all';
+let timerId=null,secLeft=0,examStartSec=0,autoNextTimer=null;
+
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const normVi=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const shuf=a=>{for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+const scope=()=>Q.filter(q=>!+$('ch').value||q.c==$('ch').value);
+
+function disarm(){armed=null;if(armTimer){clearTimeout(armTimer);armTimer=null}}
+function arm(id,btn,label){
+  disarm();armed=id;btn.textContent=label;
+  armTimer=setTimeout(()=>{disarm();draw()},3500);
+}
+
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+function fmtTime(s){
+  const m=Math.floor(s/60),r=s%60;
+  return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
+}
+function startTimer(){
+  stopTimer();
+  if(!M.examMins)return;
+  secLeft=M.examMins*60;examStartSec=secLeft;
+  timerId=setInterval(()=>{
+    secLeft--;
+    const el=$('exam-timer');
+    if(el){
+      el.textContent='⏱ '+fmtTime(Math.max(0,secLeft));
+      el.className='timer'+(secLeft<=60?' danger':secLeft<=300?' warn':'');
+    }
+    if(secLeft<=0){stopTimer();finishExam(true)}
+  },1000);
+}
+
+function getOrder(q){
+  if(!M.shufOpt||mode==='find')return [0,1,2,3];
+  if(!optOrder[q.n])optOrder[q.n]=shuf([0,1,2,3]);
+  return optOrder[q.n];
+}
+
+function highlightText(text,rawQuery){
+  const str=String(text);
+  const q=rawQuery.trim();
+  if(!q)return esc(str);
+  const nQ=normVi(q);
+  if(!nQ)return esc(str);
+
+  let normStr='';
+  const mapStart=[],mapEnd=[];
+  for(let idx=0;idx<str.length;idx++){
+    const ch=str[idx];
+    const normCh=ch.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+    for(let k=0;k<normCh.length;k++){
+      normStr+=normCh[k];
+      mapStart.push(idx);
+      mapEnd.push(idx+1);
+    }
+  }
+  let pos=normStr.indexOf(nQ);
+  if(pos===-1)return esc(str);
+  let out='',lastOrig=0;
+  while(pos!==-1){
+    const origStart=mapStart[pos];
+    const origEnd=mapEnd[pos+nQ.length-1];
+    if(origStart>=lastOrig){
+      out+=esc(str.slice(lastOrig,origStart))+'<mark>'+esc(str.slice(origStart,origEnd))+'</mark>';
+      lastOrig=origEnd;
+    }
+    pos=normStr.indexOf(nQ,pos+nQ.length);
+  }
+  return out+esc(str.slice(lastOrig));
+}
+
+function start(m,customList=null){
+  disarm();stopTimer();if(autoNextTimer){clearTimeout(autoNextTimer);autoNextTimer=null}
+  mode=m;i=0;pick={};optOrder={};flags={};done=false;examFilter='all';
+  if(customList){list=customList}
+  else{
+    list=scope();
+    if(m==='wrong')list=list.filter(q=>S[q.n]===0);
+    if(m==='star')list=list.filter(q=>!!M.stars[q.n]);
+    if(m==='exam'){
+      const limit=M.examCount>0?M.examCount:list.length;
+      list=shuf([...list]).slice(0,limit);
+      startTimer();
+    }else if(mix){
+      list=shuf([...list]);
+    }
+  }
+  draw();
+}
+
+function finishExam(auto=false){
+  disarm();stopTimer();done=true;
+  list.forEach(q=>{if(pick[q.n]!==undefined)S[q.n]=+(pick[q.n]==q.a)});
+  save();draw();scrollTo({top:0,behavior:'smooth'});
+  if(auto)showToast('Đã hết thời gian làm bài! Hệ thống đã tự động nộp bài.');
+}
+
+function card(q,show,live,hlQuery='',seqIndex=null){
+  const p=pick[q.n];
+  const ord=getOrder(q);
+  const isStar=!!M.stars[q.n];
+  const isFlag=!!flags[q.n];
+  const hist=S[q.n];
+  const qTitle=hlQuery?highlightText(q.q,hlQuery):esc(q.q);
+  const histBadge=(mode==='find'||M.viewLayout==='all')&&hist!==undefined
+    ?`<span class="status-pill ${hist===1?'ok':'no'}">${hist===1?'Đã đúng':'Từng sai'}</span>`:'';
+  const seqLabel=seqIndex!==null?`<strong>#${seqIndex+1}</strong> · `:'';
+
+  return `<div class="q" id="q-card-${q.n}">
+    <div class="q-head">
+      <div class="q-tag">
+        <span>${seqLabel}Câu ${q.n}/250 · Chương ${q.c}: ${CH[q.c-1]}</span>
+        ${histBadge}
+      </div>
+      <div class="q-actions">
+        ${mode==='exam'&&!done?`<button class="mini-btn ${isFlag?'flagged':''}" data-flag="${q.n}" title="Đánh dấu xem lại (Phím F)">${isFlag?'🚩 Đã đánh dấu':'🏳️ Xem lại'}</button>`:''}
+        <button class="mini-btn ${isStar?'starred':''}" data-star="${q.n}" title="Gắn sao câu khó (Phím S)">${isStar?'★ Đã gắn sao':'☆ Gắn sao'}</button>
+      </div>
+    </div>
+    <h2>${qTitle}</h2>`+
+    (q.t||[]).map(t=>`<div class="t"><table>${t.map(r=>'<tr>'+r.map(c=>`<td>${hlQuery?highlightText(c,hlQuery):esc(c)}</td>`).join('')+'</tr>').join('')}</table></div>`).join('')+
+    ord.map((origIdx,dispIdx)=>{
+      const optText=hlQuery?highlightText(q.o[origIdx],hlQuery):esc(q.o[origIdx]);
+      const cls=show?(origIdx==q.a?'g':origIdx===p?'r':''):(origIdx===p?'sel':'');
+      const mark=show?(origIdx==q.a?' ✓':origIdx===p&&origIdx!=q.a?' ✗':''):'';
+      return `<button class="o ${cls}" ${live?`data-n="${q.n}" data-k="${origIdx}"`:'disabled'}>
+        <span class="o-key">${'ABCD'[dispIdx]}.</span>
+        <span>${optText}${mark}</span>
+      </button>`;
+    }).join('')+
+    (show&&NOTES[q.n]?`<div class="note-box">💡 ${NOTES[q.n]}</div>`:'')+
+  `</div>`;
+}
+
+function compactCard(q,hlQuery=''){
+  const isStar=!!M.stars[q.n];
+  const qTitle=hlQuery?highlightText(q.q,hlQuery):esc(q.q);
+  const ansText=hlQuery?highlightText(q.o[q.a],hlQuery):esc(q.o[q.a]);
+  return `<div class="q-compact">
+    <div class="q-head">
+      <span class="mute">Câu ${q.n} · Chương ${q.c}</span>
+      <button class="mini-btn ${isStar?'starred':''}" data-star="${q.n}">${isStar?'★':'☆'}</button>
+    </div>
+    <div class="q-compact-title">${qTitle}</div>
+    ${(q.t||[]).map(t=>`<div class="t"><table>${t.map(r=>'<tr>'+r.map(c=>`<td>${hlQuery?highlightText(c,hlQuery):esc(c)}</td>`).join('')+'</tr>').join('')}</table></div>`).join('')}
+    <div class="q-compact-ans">✓ ${'ABCD'[q.a]}. ${ansText}</div>
+    ${NOTES[q.n]?`<div class="note-box" style="margin-top:8px">💡 ${NOTES[q.n]}</div>`:''}
+  </div>`;
+}
+
+function renderPanel(){
+  const P=$('extra-panel');
+  $('btn-cheat').classList.toggle('active',panelOpen==='cheat');
+  $('btn-stats').classList.toggle('active',panelOpen==='stats');
+  $('btn-backup').classList.toggle('active',panelOpen==='backup');
+
+  if(!panelOpen){P.innerHTML='';return}
+  if(panelOpen==='cheat'){
+    P.innerHTML=`<div class="panel">
+      <div class="row" style="margin-bottom:6px">
+        <h3>📘 Sổ tay Tóm tắt Lệnh Jamovi & Ngưỡng Kiểm định (FIN749)</h3>
+        <button class="mini-btn" id="close-panel">Đóng</button>
+      </div>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h4>1. Thang đo & Dữ liệu (Ch.1–2)</h4>
+          <ul>
+            <li><strong>Nominal:</strong> Định danh (Giới tính, Nghề).</li>
+            <li><strong>Ordinal:</strong> Thứ bậc (Likert 1–5, Học lực).</li>
+            <li><strong>Continuous:</strong> Khoảng (0 quy ước) & Tỷ lệ (0 tuyệt đối).</li>
+            <li><strong>Compute:</strong> <code>MEAN(X1,X2)</code> bỏ qua ô khuyết; <code>(X1+X2)/2</code> trả về khuyết nếu thiếu 1 ô.</li>
+            <li><strong>Transform:</strong> Dùng <code>$source</code>, cuối cùng có <code>else use ...</code>.</li>
+            <li><strong>Filters:</strong> Dùng <code>==</code>, <code>and</code>, <code>or</code> (không xóa dòng gốc).</li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h4>2. Thống kê mô tả & Biểu đồ (Ch.3)</h4>
+          <ul>
+            <li><strong>Mô tả định lượng:</strong> Tối thiểu 4 chỉ số <em>Mean, SD, Min, Max</em>.</li>
+            <li><strong>Bảng chéo:</strong> Biến nhiều giá trị → <em>Rows</em>; ít giá trị → <em>Columns</em>; biến thứ 3 → <em>Layers</em>.</li>
+            <li><strong>Nhiều lựa chọn:</strong> Mã hóa nhị phân <code>1/0</code>; thống kê tại <code>Plots > vijPlots > Multiple Response</code> (chuyển tạm thang đo sang <em>Continuous</em> nếu không đếm).</li>
+            <li><strong>% of Cases:</strong> Tính trên tổng số người; <strong>% of Responses:</strong> Tính trên tổng lượt chọn.</li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h4>3. Kiểm định giả thuyết (Ch.4)</h4>
+          <ul>
+            <li><strong>Nguyên tắc p-value:</strong> <code>p &lt; 0.05</code> → Bác bỏ H₀ (có khác biệt / có liên hệ).</li>
+            <li><strong>Phân phối chuẩn:</strong> <em>Shapiro-Wilk</em> (<code>p ≥ 0.05</code> là chuẩn) + Q-Q plot, Histogram.</li>
+            <li><strong>Đồng nhất phương sai (Levene):</strong> <code>p ≥ 0.05</code> đọc <em>Student's t / Fisher's ANOVA</em>; <code>p &lt; 0.05</code> đọc <em>Welch's</em>.</li>
+            <li><strong>Phi tham số:</strong> 2 nhóm độc lập → <em>Mann-Whitney U</em>; Trước–Sau → <em>Wilcoxon Signed-Rank</em>.</li>
+            <li><strong>Chi-square:</strong> Không quá <code>20%</code> ô có <em>Expected count &lt; 5</em>.</li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h4>4. Cronbach's Alpha, EFA & Hồi quy (Ch.5)</h4>
+          <ul>
+            <li><strong>Độ tin cậy:</strong> <code>Cronbach's α ≥ 0.6</code> và <code>Item-rest ≥ 0.3</code>.</li>
+            <li><strong>EFA / PCA:</strong> <code>0.5 ≤ KMO ≤ 1</code>; <em>Bartlett</em> <code>p &lt; 0.05</code>; <code>Eigenvalue &gt; 1</code>; xoay <em>Varimax</em>; <code>Factor loading ≥ 0.5</code> (chênh lệch tải chéo &gt; 0.3).</li>
+            <li><strong>Hồi quy OLS:</strong> So sánh độ mạnh tác động dùng <em>Standardized Estimate (Beta)</em>; giải thích biến thiên dùng <em>Adjusted R²</em>.</li>
+            <li><strong>Khuyết tật:</strong> Đa cộng tuyến <code>VIF &lt; 2</code> (hoặc &lt; 5); Tự tương quan <em>Durbin-Watson ≈ 2</em> (<code>p ≥ 0.05</code>); Phương sai đổi: tương quan <code>|Residuals|</code> với biến độc lập có <code>p ≥ 0.05</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>`;
+  }else if(panelOpen==='stats'){
+    const totalDone=Object.keys(S).length;
+    const totalOk=Object.values(S).filter(x=>x===1).length;
+    const accPct=totalDone?(totalOk/totalDone*100).toFixed(1):'0.0';
+    const rows=CH.map((name,idx)=>{
+      const c=idx+1,qs=Q.filter(q=>q.c===c);
+      const ok=qs.filter(q=>S[q.n]===1).length;
+      const no=qs.filter(q=>S[q.n]===0).length;
+      const pctOk=(ok/qs.length*100).toFixed(0);
+      const pctNo=(no/qs.length*100).toFixed(0);
+      return `<div class="ch-stat-row">
+        <div class="ch-stat-head">
+          <span><strong>Chương ${c}:</strong> ${name}</span>
+          <span class="mute">Đúng ${ok}/${qs.length} (${pctOk}%) · Sai ${no} · Chưa làm ${qs.length-ok-no}</span>
+        </div>
+        <div class="bar-bg"><div class="bar-ok" style="width:${pctOk}%"></div><div class="bar-no" style="width:${pctNo}%"></div></div>
+      </div>`;
+    }).join('');
+    P.innerHTML=`<div class="panel">
+      <div class="row" style="margin-bottom:10px">
+        <h3>📊 Thống kê chi tiết theo từng chương</h3>
+        <button class="mini-btn" id="close-panel">Đóng</button>
+      </div>
+      <p class="mute" style="margin-bottom:12px">Hoàn thành chung: <strong>${totalDone}/250</strong> câu (${(totalDone/250*100).toFixed(1)}%) · Tỷ lệ trả lời đúng: <strong style="color:var(--ok)">${accPct}%</strong></p>
+      ${rows}
+    </div>`;
+  }else if(panelOpen==='backup'){
+    const payload=btoa(unescape(encodeURIComponent(JSON.stringify({s:S,m:M.stars}))));
+    P.innerHTML=`<div class="panel">
+      <div class="row" style="margin-bottom:6px">
+        <h3>💾 Sao lưu & Khôi phục tiến độ</h3>
+        <button class="mini-btn" id="close-panel">Đóng</button>
+      </div>
+      <p class="mute">Sao chép mã bên dưới để chuyển tiến độ sang thiết bị khác, hoặc dán mã đã lưu vào ô và bấm Khôi phục.</p>
+      <textarea class="code-box" id="backup-txt">${payload}</textarea>
+      <div class="row">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="pri" id="copy-backup">Sao chép mã</button>
+          <button id="dl-backup">Tải file .json</button>
+        </div>
+        <button id="restore-backup">Khôi phục từ mã trên</button>
+      </div>
+    </div>`;
+  }
+}
+
+function renderMap(){
+  const mapEl=$('map');
+  const toggleBtn=$('toggle-map');
+  if(M.mapExpanded){
+    mapEl.className='numbered';
+    toggleBtn.textContent='▦ Thu gọn bản đồ';
+    mapEl.innerHTML=CH.map((name,idx)=>{
+      const c=idx+1;
+      const qs=Q.filter(q=>q.c===c);
+      const okCount=qs.filter(q=>S[q.n]===1).length;
+      return `<div class="map-ch-group">
+        <div class="map-ch-title"><span>Chương ${c}: ${name}</span><span>${okCount}/${qs.length} đúng</span></div>
+        <div class="map-num-grid">${qs.map(q=>{
+          const cls=(S[q.n]===1?'g':S[q.n]===0?'r':'')+(M.stars[q.n]?' star':'')+(mode!=='find'&&mode!=='exam'&&M.viewLayout==='single'&&list[i]?.n==q.n?' cur':'');
+          return `<i data-qn="${q.n}" class="${cls}" title="Câu ${q.n}">${q.n}</i>`;
+        }).join('')}</div>
+      </div>`;
+    }).join('');
+  }else{
+    mapEl.className='compact';
+    toggleBtn.textContent='🔢 Hiện đầy đủ số câu (1–250)';
+    mapEl.innerHTML=Q.map(q=>{
+      const cls=(S[q.n]===1?'g':S[q.n]===0?'r':'')+(M.stars[q.n]?' star':'')+(mode!=='find'&&mode!=='exam'&&M.viewLayout==='single'&&list[i]?.n==q.n?' cur':'');
+      return `<i data-qn="${q.n}" class="${cls}" title="Câu ${q.n} · Chương ${q.c}"></i>`;
+    }).join('');
+  }
+}
+
+function paint(){
+  const v=Object.values(S),g=v.filter(x=>x===1).length,bad=v.filter(x=>x===0).length;
+  const starCount=Object.keys(M.stars).filter(k=>M.stars[k]).length;
+  $('stat').innerHTML=`Đã làm <strong>${v.length}</strong>/${Q.length} · Đúng <strong style="color:var(--ok)">${g}</strong> · Sai <strong style="color:var(--no)">${bad}</strong> · Chưa làm <strong>${Q.length-v.length}</strong> · Sao <strong>${starCount}</strong>`;
+  renderMap();
+
+  const tabs=[
+    ['learn','Luyện tập',Q.length],
+    ['wrong','Câu sai',bad],
+    ['star','Gắn sao',starCount],
+    ['exam','Thi thử',null],
+    ['find','Tra cứu đầy đủ',null]
+  ];
+  $('nav').innerHTML=tabs.map(([m,t,cnt])=>`<button data-m="${m}" class="${m===mode?'on':''}">${t}${cnt!==null?`<span class="badge">${cnt}</span>`:''}</button>`).join('');
+}
+
+function find(){
+  const raw=$('s').value.trim();
+  const s=normVi(raw);
+  let r=scope().filter(q=>{
+    if(!s)return true;
+    const hay=normVi('cau '+q.n+' '+q.n+' '+q.q+' '+q.o.join(' ')+' '+(q.t?JSON.stringify(q.t):''));
+    return hay.includes(s);
+  });
+  if(findFilter==='wrong')r=r.filter(q=>S[q.n]===0);
+  else if(findFilter==='ok')r=r.filter(q=>S[q.n]===1);
+  else if(findFilter==='star')r=r.filter(q=>!!M.stars[q.n]);
+  else if(findFilter==='unseen')r=r.filter(q=>S[q.n]===undefined);
+  else if(findFilter==='table')r=r.filter(q=>q.t&&q.t.length>0);
+
+  const countText=`Hiển thị đầy đủ <strong>${r.length}</strong> / ${scope().length} câu hỏi trong phạm vi`;
+  const cardsHTML=r.map(q=>{
+    if(M.findLayout==='compact')return compactCard(q,raw);
+    const old=pick;pick={};const h=card(q,true,false,raw);pick=old;return h;
+  }).join('');
+
+  $('res').innerHTML=`<div class="row" style="margin-bottom:10px">
+    <span class="mute">${countText}</span>
+    <div style="display:flex;gap:6px">
+      <button class="chip ${M.findLayout==='full'?'active':''}" data-fl="full">🃏 Thẻ đầy đủ</button>
+      <button class="chip ${M.findLayout==='compact'?'active':''}" data-fl="compact">📋 Bảng tóm tắt</button>
+    </div>
+  </div>`+cardsHTML;
+}
+
+function draw(){
+  paint();
+  const V=$('view');
+
+  if(mode==='find'){
+    V.innerHTML=`<input id="s" type="search" placeholder="Tìm trong tất cả 250 câu (gõ có dấu hoặc không dấu: Cronbach, phuong sai, VIF, ANOVA, bảng chéo...)" style="margin-bottom:8px">
+      <div class="toggles">
+        ${[['all','Tất cả'],['wrong','Từng làm sai'],['ok','Đã làm đúng'],['star','Đã gắn sao'],['unseen','Chưa làm'],['table','Có bảng Jamovi']].map(([f,lbl])=>`<button class="chip ${findFilter===f?'active':''}" data-ff="${f}">${lbl}</button>`).join('')}
+      </div>
+      <div id="res"></div>`;
+    $('s').oninput=find;find();return;
+  }
+
+  if(!list.length){
+    const emptyMsg=mode==='wrong'?'Tuyệt vời! Bạn không có câu sai nào trong phạm vi này.':
+      mode==='star'?'Bạn chưa gắn sao câu hỏi nào trong phạm vi này. Bấm "☆ Gắn sao" ở góc mỗi câu để lưu lại.':'Không có câu hỏi nào trong phạm vi này.';
+    V.innerHTML=`<div class="q">${emptyMsg}</div>`;return;
+  }
+
+  if(mode==='exam'&&done){
+    const ok=list.filter(q=>pick[q.n]==q.a).length;
+    const blank=list.filter(q=>pick[q.n]===undefined).length;
+    const wrongOnly=list.length-ok-blank;
+    const score=(ok/list.length*10).toFixed(1);
+    const rank=+score>=8.5?'Xuất sắc':+score>=7.0?'Khá giỏi':+score>=5.0?'Đạt yêu cầu':'Cần ôn thêm';
+    const wrongList=list.filter(q=>pick[q.n]!=q.a);
+    const usedSec=M.examMins?(examStartSec-Math.max(0,secLeft)):0;
+    window.__track&&window.__track('exam',{ok,total:list.length,blank,score:+score,usedSec});
+    const avgSec=usedSec?Math.round(usedSec/list.length):0;
+
+    const chBreakdown=CH.map((name,idx)=>{
+      const c=idx+1,sub=list.filter(q=>q.c===c);
+      if(!sub.length)return '';
+      const subOk=sub.filter(q=>pick[q.n]==q.a).length;
+      return `<span class="chip">Ch.${c}: <strong>${subOk}/${sub.length}</strong></span>`;
+    }).join('');
+
+    let showList=list;
+    if(examFilter==='wrong')showList=wrongList;
+    else if(examFilter==='blank')showList=list.filter(q=>pick[q.n]===undefined);
+    else if(examFilter==='ok')showList=list.filter(q=>pick[q.n]==q.a);
+
+    V.innerHTML=`<div class="q">
+      <div class="row">
+        <div>
+          <h1 style="color:${+score>=5?'var(--ok)':'var(--no)'}">${score} / 10 điểm <span style="font-size:1rem;font-weight:600">(${rank})</span></h1>
+          <p>Đúng <strong>${ok}</strong> · Sai <strong>${wrongOnly}</strong> · Bỏ trống <strong>${blank}</strong> (Tổng ${list.length} câu)${M.examMins?` · Thời gian: ${fmtTime(usedSec)} (~${avgSec}s/câu)`:''}</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${wrongList.length?`<button id="retry-exam-wrong">Ôn lại ${wrongList.length} câu sai</button>`:''}
+          <button class="pri" data-m="exam">Thi đề mới</button>
+        </div>
+      </div>
+      <div class="toggles" style="margin-top:12px;margin-bottom:0">${chBreakdown}</div>
+    </div>
+    <div class="toggles">
+      <button class="chip ${examFilter==='all'?'active':''}" data-ef="all">Tất cả bài thi (${list.length})</button>
+      <button class="chip ${examFilter==='wrong'?'active':''}" data-ef="wrong">Sai & Bỏ trống (${wrongList.length})</button>
+      <button class="chip ${examFilter==='ok'?'active':''}" data-ef="ok">Câu đúng (${ok})</button>
+    </div>`+showList.map((q,idx)=>card(q,true,false,'',idx)).join('');
+    return;
+  }
+
+  const ex=mode==='exam';
+
+  if(ex){
+    const answeredCount=Object.keys(pick).length;
+    const isAllView=M.viewLayout==='all';
+    const topHTML=`<div class="exam-bar">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <span class="timer ${secLeft<=60&&M.examMins?'danger':secLeft<=300&&M.examMins?'warn':''}" id="exam-timer">${M.examMins?'⏱ '+fmtTime(secLeft):'⏱ Tự do'}</span>
+        <select id="exam-count" style="width:auto;margin:0;padding:4px 8px;font-size:.81rem" title="Số câu thi">
+          ${[20,30,40,50,0].map(cnt=>`<option value="${cnt}" ${M.examCount==cnt?'selected':''}>${cnt?cnt+' câu':'Tất cả ('+scope().length+')'}</option>`).join('')}
+        </select>
+        <select id="exam-dur" style="width:auto;margin:0;padding:4px 8px;font-size:.81rem" title="Thời gian làm bài">
+          ${[15,30,45,60,0].map(m=>`<option value="${m}" ${M.examMins==m?'selected':''}>${m?m+' phút':'Không giới hạn'}</option>`).join('')}
+        </select>
+        <button class="chip ${isAllView?'active':''}" id="toggle-layout" style="padding:4px 10px">${isAllView?'📄 Xem từng câu':'📜 Hiện cả đề'}</button>
+        <span class="mute">Đã chọn <strong>${answeredCount}</strong>/${list.length}</span>
+      </div>
+      <button class="pri" id="submit">Nộp bài</button>
+    </div>`;
+
+    const examGridHTML=`<div class="panel" style="margin-top:12px">
+      <div class="row"><span class="mute"><strong>Phiếu trả lời nhanh (1–${list.length})</strong> · Chấm vàng = Xem lại</span><span class="mute">Đã làm ${answeredCount}/${list.length}</span></div>
+      <div class="exam-grid">${list.map((item,idx)=>`<button class="exam-cell ${pick[item.n]!==undefined?'ans':''} ${!isAllView&&idx===i?'cur':''} ${flags[item.n]?'flg':''}" data-jump="${idx}">${idx+1}</button>`).join('')}</div>
+    </div>`;
+
+    if(isAllView){
+      V.innerHTML=topHTML+
+        list.map((q,idx)=>card(q,false,true,'',idx)).join('')+
+        examGridHTML+
+        `<div class="row" style="margin-top:14px"><span class="mute">Hoàn thành ${answeredCount}/${list.length} câu</span><button class="pri" id="submit-bottom">Nộp bài thi</button></div>`;
+    }else{
+      const q=list[i];
+      V.innerHTML=topHTML+
+        card(q,false,true,'',i)+
+        `<div class="row">
+          <button data-go="-1" ${i?'':'disabled'}>← Câu trước</button>
+          <span class="mute">Câu <strong>${i+1}</strong> / ${list.length}</span>
+          <button class="pri" data-go="1" ${i<list.length-1?'':'disabled'}>Câu tiếp →</button>
+        </div>`+
+        examGridHTML;
+    }
+
+    if($('exam-dur'))$('exam-dur').onchange=e=>{M.examMins=+e.target.value;saveMeta();start('exam')};
+    if($('exam-count'))$('exam-count').onchange=e=>{M.examCount=+e.target.value;saveMeta();start('exam')};
+    return;
+  }
+
+  const isAllView=M.viewLayout==='all';
+  const toolbarHTML=`<div class="toggles">
+    <button class="chip ${isAllView?'active':''}" id="toggle-layout">${isAllView?'📄 Chế độ từng câu':'📜 Hiển thị tất cả ('+list.length+' câu)'}</button>
+    <button class="chip ${mix?'active':''}" id="mix">${mix?'🔀 Đang trộn câu':'🔀 Trộn câu hỏi'}</button>
+    <button class="chip ${M.shufOpt?'active':''}" id="shuf-opt">${M.shufOpt?'🎲 Đang trộn A/B/C/D':'🎲 Trộn đáp án'}</button>
+    ${!isAllView?`<button class="chip ${M.autoNext?'active':''}" id="auto-next">${M.autoNext?'⚡ Tự qua câu: BẬT':'⚡ Tự qua câu: TẮT'}</button>`:''}
+    ${isAllView?`<button class="chip ${M.revealAll?'active':''}" id="toggle-reveal">${M.revealAll?'🙈 Ẩn đáp án chưa làm':'👁️ Hiện tất cả đáp án'}</button>`:''}
+  </div>`;
+
+  if(isAllView){
+    V.innerHTML=toolbarHTML+
+      list.map((q,idx)=>{
+        const answered=pick[q.n]!==undefined;
+        const show=answered||M.revealAll;
+        return card(q,show,!answered,'',idx);
+      }).join('')+
+      `<div class="row" style="margin-top:14px">
+        <span class="mute">Đã hiển thị toàn bộ <strong>${list.length}</strong> câu hỏi</span>
+        <button id="reset" style="font-size:.84rem;color:var(--no)">Xóa toàn bộ tiến độ</button>
+      </div>`;
+  }else{
+    const q=list[i],ans=pick[q.n]!==undefined;
+    V.innerHTML=toolbarHTML+
+      card(q,ans,!ans,'',i)+
+      `<div class="row">
+        <button data-go="-1" ${i?'':'disabled'}>← Câu trước</button>
+        <span class="mute">Câu <strong>${i+1}</strong> / ${list.length}</span>
+        <button class="pri" data-go="1" ${i<list.length-1?'':'disabled'}>Câu tiếp →</button>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <span class="mute"></span>
+        <button id="reset" style="font-size:.84rem;color:var(--no)">Xóa toàn bộ tiến độ</button>
+      </div>`;
+  }
+}
+
+function choose(n,k){
+  pick[n]=k;
+  if(mode!=='exam'){
+    S[n]=+(k==Q[n-1].a);
+    save();
+    draw();
+    if(M.autoNext&&M.viewLayout==='single'&&i<list.length-1){
+      if(autoNextTimer)clearTimeout(autoNextTimer);
+      autoNextTimer=setTimeout(()=>{i++;draw()},750);
+    }
+  }else{
+    draw();
+  }
+}
+
+function copyToClipboard(text){
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).catch(()=>{});
+  }
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,#map i');if(!b)return;const d=b.dataset;
+
+  if(b.tagName==='I'&&d.qn){
+    const n=+d.qn;
+    $('ch').value=0;mix=false;
+    if(M.viewLayout==='all'){
+      start('learn');
+      const target=$('q-card-'+n);
+      if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
+    }else{
+      start('learn');i=n-1;draw();
+    }
+  }
+  else if(d.m)start(d.m);
+  else if(d.k!==undefined)choose(+d.n,+d.k);
+  else if(d.go){if(autoNextTimer)clearTimeout(autoNextTimer);i+=+d.go;draw()}
+  else if(d.jump!==undefined){
+    const idx=+d.jump;
+    if(M.viewLayout==='all'){
+      const q=list[idx];
+      const el=q?$('q-card-'+q.n):null;
+      if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+    }else{i=idx;draw()}
+  }
+  else if(d.star!==undefined){
+    const n=+d.star;
+    if(M.stars[n]){delete M.stars[n];showToast(`Đã bỏ gắn sao Câu ${n}`)}
+    else{M.stars[n]=1;showToast(`Đã gắn sao Câu ${n}`)}
+    saveMeta();draw();
+  }
+  else if(d.flag!==undefined){
+    const n=+d.flag;
+    if(flags[n])delete flags[n];else flags[n]=1;
+    draw();
+  }
+  else if(d.ff){findFilter=d.ff;find()}
+  else if(d.fl){M.findLayout=d.fl;saveMeta();find()}
+  else if(d.ef){examFilter=d.ef;draw()}
+  else if(b.id==='toggle-map'){M.mapExpanded=!M.mapExpanded;saveMeta();renderMap()}
+  else if(b.id==='toggle-layout'){M.viewLayout=M.viewLayout==='all'?'single':'all';saveMeta();draw()}
+  else if(b.id==='toggle-reveal'){M.revealAll=!M.revealAll;saveMeta();draw()}
+  else if(b.id==='mix'){mix=!mix;start(mode)}
+  else if(b.id==='shuf-opt'){M.shufOpt=!M.shufOpt;optOrder={};saveMeta();draw()}
+  else if(b.id==='auto-next'){M.autoNext=!M.autoNext;saveMeta();draw()}
+  else if(b.id==='retry-exam-wrong'){
+    const wrongList=list.filter(q=>pick[q.n]!=q.a);
+    start('learn',wrongList);
+  }
+  else if(b.id==='submit'||b.id==='submit-bottom'){
+    const left=list.length-Object.keys(pick).length;
+    if(left&&armed!=='submit'){arm('submit',b,`Còn ${left} câu trống, bấm lần nữa để nộp`);return}
+    finishExam(false);
+  }
+  else if(b.id==='reset'){
+    if(armed!=='reset'){arm('reset',b,'Bấm lần nữa để xóa sạch tiến độ');return}
+    disarm();S={};save();start(mode);showToast('Đã xóa toàn bộ tiến độ ôn tập.');
+  }
+  else if(b.id==='btn-theme'){
+    M.theme=M.theme==='auto'?'dark':M.theme==='dark'?'light':'auto';
+    saveMeta();applyTheme();
+  }
+  else if(b.id==='btn-font'){
+    M.fontScale=(M.fontScale+1)%3;
+    saveMeta();applyFont();
+  }
+  else if(b.id==='btn-cheat'){panelOpen=panelOpen==='cheat'?null:'cheat';renderPanel()}
+  else if(b.id==='btn-stats'){panelOpen=panelOpen==='stats'?null:'stats';renderPanel()}
+  else if(b.id==='btn-backup'){panelOpen=panelOpen==='backup'?null:'backup';renderPanel()}
+  else if(b.id==='close-panel'){panelOpen=null;renderPanel()}
+  else if(b.id==='copy-backup'){
+    const box=$('backup-txt');box.select();
+    copyToClipboard(box.value);
+    showToast('Đã sao chép mã sao lưu tiến độ!');
+  }
+  else if(b.id==='dl-backup'){
+    const payload=JSON.stringify({s:S,m:M.stars},null,2);
+    (async()=>{
+      try{
+        const dl=(window.claude&&window.claude.use)?await window.claude.use('downloads'):null;
+        if(dl){await dl.save({filename:'fin749-tien-do.json',data:payload});showToast('Đã lưu file sao lưu fin749-tien-do.json');return}
+      }catch(err){if(err&&err.code==='declined')return}
+      showToast('Không tải được file ở đây — hãy bấm "Sao chép" để lưu mã sao lưu.');
+    })();
+  }
+  else if(b.id==='restore-backup'){
+    try{
+      const raw=$('backup-txt').value.trim();
+      const obj=raw.startsWith('{')?JSON.parse(raw):JSON.parse(decodeURIComponent(escape(atob(raw))));
+      if(obj.s)S=obj.s;if(obj.m)M.stars=obj.m;
+      save();saveMeta();panelOpen=null;renderPanel();draw();
+      showToast('Khôi phục tiến độ thành công!');
+    }catch(err){showToast('Mã sao lưu không hợp lệ. Vui lòng kiểm tra lại.')}
+  }
+  else if(b.id==='to-top'){scrollTo({top:0,behavior:'smooth'})}
+});
+
+addEventListener('keydown',e=>{
+  if(mode==='find'||done||M.viewLayout==='all'||e.ctrlKey||e.metaKey||e.altKey||['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName))return;
+  const q=list[i];if(!q)return;
+  const key=e.key.toLowerCase();
+  const dispIdx='abcd'.indexOf(key)+1||(+e.key>=1&&+e.key<=4?+e.key:0);
+  if(dispIdx>=1&&dispIdx<=4){
+    const ord=getOrder(q);
+    const origIdx=ord[dispIdx-1];
+    if(mode==='exam'||pick[q.n]===undefined)choose(q.n,origIdx);
+  }
+  else if(e.key==='ArrowRight'&&i<list.length-1){if(autoNextTimer)clearTimeout(autoNextTimer);i++;draw()}
+  else if(e.key==='ArrowLeft'&&i>0){if(autoNextTimer)clearTimeout(autoNextTimer);i--;draw()}
+  else if(key==='s'){if(M.stars[q.n])delete M.stars[q.n];else M.stars[q.n]=1;saveMeta();draw()}
+  else if(key==='f'&&mode==='exam'){if(flags[q.n])delete flags[q.n];else flags[q.n]=1;draw()}
+});
+
+let touchX=0,touchY=0;
+document.addEventListener('touchstart',e=>{
+  if(e.target.closest('.t'))return;
+  touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY;
+},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(!touchX||mode==='find'||done||M.viewLayout==='all')return;
+  const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+  touchX=0;
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){
+    if(dx<0&&i<list.length-1){i++;draw()}
+    else if(dx>0&&i>0){i--;draw()}
+  }
+},{passive:true});
+
+addEventListener('scroll',()=>{
+  $('to-top').classList.toggle('show',scrollY>420);
+},{passive:true});
+
+$('ch').innerHTML=['Tất cả 5 chương',...CH].map((c,k)=>`<option value="${k}">${k?`Chương ${k}: ${c}`:c} (${k?Q.filter(q=>q.c==k).length:Q.length} câu)</option>`).join('');
+$('ch').onchange=()=>start(mode);
+start('learn');
+})();
+</script>
+</body>
+</html>
